@@ -1,0 +1,20 @@
+id,label,madeBy,ofFamily,capacityGB,pinSpeedGbps,bandwidthGBs,productStatus,productNote,source
+VP_SS_HBM4,Samsung HBM4 12단,Samsung_Electronics,HBM4,36,11.7,3300,양산,2026년 2월 양산 출하 보도. 자체 4나노 베이스 다이,S_HBM_CMP
+VP_HY_HBM4,SK hynix HBM4 12단,SK_hynix,HBM4,36,10,,양산,10Gbps 이상으로 발표. TSMC 로직 공정 베이스 다이,S_HBM_CMP
+VP_MU_HBM4,Micron HBM4 12단,Micron,HBM4,36,11,2800,양산,2026년 1분기 물량 출하. 11Gbps 이상,S_HBM_CMP
+VP_MU_HBM4_16,Micron HBM4 16단,Micron,HBM4,48,,,샘플,고객 샘플 단계,S_HBM_CMP
+VP_SS_HBM4E,Samsung HBM4E 12단,Samsung_Electronics,HBM4E,,16,3600,샘플,2026년 5월 샘플 출하 보도. 최대 핀 속도 기준,S_HBM4E
+VP_HY_SOC,SK hynix SOCAMM2 192GB,SK_hynix,SOCAMM2,192,,,양산,2026년 4월 20일 양산 발표. 1c LPDDR5X,S_HY_SOC
+VP_HY_CXL,SK hynix 2세대 CXL 메모리 모듈,SK_hynix,CXLMEM,256,,80,전시,CXL 3.2 기반,S_OCP
+VP_HY_RD256,SK hynix 256GB 3DS RDIMM,SK_hynix,RDIMM,256,,,인증,32Gb 다이. 인텔 데이터센터 인증 보도,S_OCP
+VP_HY_MR128,SK hynix 128GB MRDIMM,SK_hynix,MRDIMM,128,,,전시,,S_OCP
+VP_MU_RD256,Micron 256GB RDIMM,Micron,RDIMM,256,9.2,,샘플,2026년 5월 샘플. 1감마 공정,S_MU256
+VP_HY_LP6,SK hynix LPDDR6 16Gb,SK_hynix,LPDDR6,2,10.7,,양산 준비,1c 공정. 하반기 공급 목표 보도,S_LP6
+VP_SS_LP6,Samsung LPDDR6,Samsung_Electronics,LPDDR6,,10.7,,양산 준비,초기 규격 속도 기준,S_LP6
+VP_SS_GD7,Samsung GDDR7 24Gb,Samsung_Electronics,GDDR7,3,,,양산,양산과 샘플 품목이 함께 등재,S_GD7
+VP_HY_GD7,SK hynix GDDR7 24Gb,SK_hynix,GDDR7,3,,,양산,,S_GD7
+VP_MU_GD7,Micron GDDR7 24Gb,Micron,GDDR7,3,28,,양산,32Gbps는 샘플로 등재,S_GD7
+VP_MU_9650,Micron 9650,Micron,ESSD_TLC,,,28,양산,PCIe 6세대. G9 TLC,S_MU9650
+VP_SS_1763,Samsung PM1763,Samsung_Electronics,ESSD_TLC,,,28.4,양산,PCIe 6세대. 순차 읽기 기준,S_THW_SSD
+VP_KX_LC9,Kioxia LC9,Kioxia,ESSD_QLC,245760,,12,출하,최대 245.76TB. BiCS8 QLC,S_KXLC9
+VP_SO_5336,Solidigm D5-P5336,Solidigm,ESSD_QLC,122880,,,양산,최대 122.88TB,S_THW_SSD

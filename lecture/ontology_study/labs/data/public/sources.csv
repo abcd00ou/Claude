@@ -1,0 +1,42 @@
+id,label,publisher,url,grade,published
+S_TF_DRAM3Q,3Q26 DRAM 매출 순위,TrendForce,https://www.trendforce.com/presscenter/news/20261201-13333.html,B,2026-12-01
+S_TF_NAND3Q,3Q26 NAND 매출 순위,TrendForce,https://www.trendforce.com/presscenter/news/20261202-13336.html,B,2026-12-02
+S_TF_4Q26,4Q26 메모리 계약가 전망,TrendForce,https://www.trendforce.com/presscenter/news/20260930-13258.html,B,2026-09-30
+S_TF_2027,2027 메모리 전망: BIS 규정과 수급,TrendForce,https://www.trendforce.com/research/download/RP261218KL,B,2026-12-18
+S_TF_CAPEX,CSP 설비투자 중 메모리 비중,TrendForce,https://www.trendforce.com/presscenter/news/20260825-13198.html,B,2026-08-25
+S_EET_AI,2027 AI 서버 성장률 하향,EE Times Asia,https://www.eetasia.com/trendforce-cuts-2027-ai-server-growth-forecast-to-30-on-export-controls/,B,2026-12
+S_TF_HYCAP,SK하이닉스 DRAM 증설 보도,TrendForce News,https://www.trendforce.com/news/2026/06/05/news-sk-hynix-reportedly-to-double-dram-capacity-to-1m-monthly-wafers-by-2030-speeds-yongin-expansion/,B,2026-06-05
+S_TF_SSCAP,삼성전자 1c DRAM 증설 보도,TrendForce News,https://www.trendforce.com/news/2025/11/19/news-samsung-reportedly-plans-200k-1c-dram-wafersmonth-by-2026-about-one-third-of-its-total-output/,B,2025-11-19
+S_TF_ONYANG,온양 HBM 팹과 P5 보도,TrendForce News,https://www.trendforce.com/news/2026/08/20/news-samsung-to-break-ground-on-krw-6t-onyang-hbm-fab-in-sept-p5-eyes-triple-fab-shift-as-expansion-accelerates/,B,2026-08-20
+S_TF_NANDCAPEX,NAND 투자 신중론 보도,TrendForce News,https://www.trendforce.com/news/2026/12/14/news-korean-giants-turn-cautious-on-nand-capex-samsung-reportedly-sees-limited-wafer-expansion-for-18-24-months,B,2026-12-14
+S_3SREF,삼성 SK 팹 일정과 DRAM 용량,3S Reference,https://www.3sref.com/en/pr/news/related-material-samsung-and-sk-hynix-accelerate-fab-timelines-how-much-will-dra,C,2026
+S_MU10K,마이크론 FY2026 10-K,SEC EDGAR,https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm,A,2026-10
+S_MUQ4,마이크론 FQ4 2026 준비 발언,Micron IR,https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf,A,2026-09
+S_HYF1,SK하이닉스 Form F-1,SEC EDGAR,https://www.sec.gov/Archives/edgar/data/0002120882/000119312526280172/d32785df1.htm,A,2026-06-24
+S_HY6K,SK하이닉스 Form 6-K 장기공급계약,SEC EDGAR,https://www.sec.gov/Archives/edgar/data/0002120882/000119312526461909/d166755d6k.htm,A,2026
+S_SS1H,삼성전자 2026 반기보고서,Samsung IR,https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf,A,2026-08
+S_SS1H_TF,삼성전자 5대 고객 보도,TrendForce News,https://www.trendforce.com/news/2026/08/17/news-samsung-sk-hynix-1h26-chip-facility-investment-up-35-nvidia-not-among-samsungs-top-five-customers/,B,2026-08-17
+S_HY_SOC,SK하이닉스 192GB SOCAMM2 양산 발표,SK hynix Newsroom,https://news.skhynix.com/en/mass-production-socamm2-192gb/,A,2026-04-20
+S_HBM_CMP,HBM4 3사 비교,The Model Press,https://themodelpress.com/explainers/hbm-suppliers,C,2026
+S_HBM_Q3,HBM 점유율 3Q26 (Counterpoint 인용),Every Megawatt,https://everymegawatt.com/samsung-hbm4-narrows-sk-hynix-gap-9-points,C,2026
+S_HBM4E,HBM4E 샘플 출하 보도,Tech Times,https://www.techtimes.com/articles/317400/20260530/samsung-ships-industry-first-hbm4e-samples-36-tb-s-bandwidth-beats-sk-hynix-six-months.htm,C,2026-05-30
+S_ACC,AI 가속기별 HBM 탑재량,MetaPrompt,https://metaprompt.ai/posts/ai-accelerators-most-hbm,C,2026-10
+S_MU9650,Micron 9650 제품 요약서,Micron,https://www.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/9650/9650-nvme-ssd-product-brief.pdf,A,2026
+S_THW_SSD,기업용 SSD 로드맵 점검,Tom's Hardware,https://www.tomshardware.com/pc-components/ssds/enterprise-ssd-roadmaps-examined-245tb-drives-shipping-now-512tb-dated-for-2027-and-the-race-to-100-million-iops-rests-on-pcie-7-0,B,2026
+S_KXLC9,Kioxia LC9 제품 페이지,Kioxia,https://americas.kioxia.com/en-us/business/ssd/enterprise-ssd/lc9.html,A,2026
+S_LP6,LPDDR6 양산 경쟁 보도,Financial News,https://en.fnnews.com/news/202603101555133481,B,2026-03-10
+S_GD7,24Gb GDDR7 3사 현황,VideoCardz,https://videocardz.com/newz/micron-now-lists-24gb-gddr7-memory-joins-samsung-and-sk-hynix-in-3gb-segment,B,2026
+S_OCP,SK하이닉스 OCP 2026 전시,The Asia Business Daily,https://www.asiae.co.kr/en/article/2026101611171910882,B,2026-10-16
+S_MU256,Micron 256GB RDIMM 샘플,Gagadget,https://gagadget.com/en/711744-microns-256gb-ddr5-server-module-is-faster-and-greener-but-only-a-handful-of-cloud-giants-will-see-it-first/,C,2026-05
+S_CXMT,CXMT 웨이퍼 용량,Chip Dispatch,https://chipdispatch.com/articles/300-000-cxmt-wafers-a-month-as-pentagon-delists-chinese-dram-maker,C,2026
+S_VEU,2026 중국 팹 장비 허가,Tom's Hardware,https://www.tomshardware.com/tech-industry/us-grants-samsung-and-sk-hynix-2026-licenses-for-chipmaking-tool-shipments-to-china,B,2025-12
+S_KT_CN,중국 사업 지속 부담,The Korea Times,https://www.koreatimes.co.kr/business/tech-science/20261222/samsung-sk-hynix-face-tougher-fight-to-sustain-china-operations,B,2026-12-22
+S_LTA,장기계약 규모와 구조,311 Institute,https://www.311institute.com/starburst-centre/trend/memory-chips-sold-on-multi-year-contracts/,C,2026
+S_SPOT,DDR5 현물가 하락,TheTechBag,https://www.thetechbag.com/blog/dram-ddr5-spot-price-falls-16-percent-since-early-december,C,2026-12
+S_PRPRICE,감광액 가격과 납기,Wisevoter,https://wisevoter.com/world/2026/12/01/photoresist-prices-rise-chip-lead-times-stretch,C,2026-12-01
+S_HANMI,한미반도체 하이브리드 본더,뉴시스,https://mobile.newsis.com/view/NISX20260409_0003583956,B,2026-04-09
+S_CAPEX,빅테크 설비투자 정리,Value Add VC,https://valueaddvc.com/blog/big-tech-ai-capex-in-2025-microsoft-google-meta-amazon-and-the-spending-race,C,2026-11
+S_CYCLE,HBM 계획 논문의 공정 기간,Frontiers in Materials,https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2026.1926885/full,B,2026
+S_EVENTS,2027 반도체 행사 일정,vlsi.kr,https://www.vlsi.kr/en/semiconductor-conferences-exhibitions-2027-en/,C,2026-12
+S_HYAX,SK하이닉스 전사 AI 적용 보도,XenoSpectrum,https://xenospectrum.com/en/ai-agents-chipmaking/,C,2026-06
+S_GK,작성 시점 업계 일반 지식 (개별 출처 미확인),작성자,,D,2026-12

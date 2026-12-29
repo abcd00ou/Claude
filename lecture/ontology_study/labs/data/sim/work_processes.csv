@@ -1,0 +1,17 @@
+id,label,ownerTeam,cadence,readsClass,writesClass,kpi,hasNextProcess
+WP01,시장조사와 경쟁 분석,시장분석팀,주간,MarketFact;Source;VendorProduct,MarketFact,전망 오차율,WP02
+WP02,수요예측 취합과 보정,수급기획팀,월간,Forecast;MarketFact;Account,Forecast,예측 정확도,WP05
+WP03,자재 투입과 확보,구매팀,주간,MaterialStock;Material;SupplyPlan,MaterialStock,안전재고 미달 건수,WP04
+WP04,생산계획과 웨이퍼 투입,생산기획팀,월간,SKU;TechNode;MaterialStock;Forecast,SupplyPlan,계획 달성률,WP05
+WP05,공급 배분(S&OP),수급기획팀,월간,Forecast;SupplyPlan;Contract;Inventory,SupplyPlan,납기 준수율,WP06
+WP06,가격 전략과 견적,글로벌영업,분기,MarketFact;Contract;Quote;ApprovalRule,Quote,평균 단가 달성률,WP07
+WP07,계약 협상과 체결,계약관리팀,수시,Quote;Contract;Regulation,Contract,갱신율,WP08
+WP08,주문과 납기 관리,글로벌영업,일간,Contract;Inventory;SupplyPlan,Contract,납기 준수율,WP09
+WP09,재고 관리,수급기획팀,주간,Inventory;Forecast,Inventory,재고일수,WP05
+WP10,고객 인증과 설계 반영,기술영업팀,수시,Opportunity;SKU;Platform,Opportunity,인증 통과 기간,WP07
+WP11,고객 이슈 대응,기술영업팀,수시,Claim;SKU;Account,Claim,평균 해결일,WP08
+WP12,출장과 고객 면담,글로벌영업,수시,Trip;Opportunity;Claim;Contract,Trip;Opportunity,후속 조치 완료율,WP06
+WP13,상품기획과 로드맵,상품기획팀,분기,MarketFact;Platform;VendorProduct;SKU,SKU,신제품 매출 비중,WP04
+WP14,전시회와 마케팅 콘텐츠,마케팅팀,분기,Event;SKU;VendorProduct,Event,유효 상담 건수,WP12
+WP15,수출통제와 규정 준수,계약관리팀,수시,Regulation;Account;Contract,Contract,미심사 출하 건수,WP08
+WP16,실적 분석과 경영 보고,영업기획팀,월간,Contract;Forecast;Inventory;MarketFact,MarketFact,보고 작성 시간,WP01

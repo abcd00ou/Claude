@@ -1,0 +1,4 @@
+id,label,maxDiscountPct,approver
+AR_1,할인 3% 이하,3,담당 팀장
+AR_2,할인 7% 이하,7,영업 임원
+AR_3,할인 12% 이하,12,사업부 가격위원회

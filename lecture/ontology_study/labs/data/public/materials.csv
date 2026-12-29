@@ -1,0 +1,24 @@
+id,label,materialNote
+M_WAFER,실리콘 웨이퍼,300mm가 주력
+M_GAS,산업용 특수가스,질소와 산소와 수소 등
+M_ARFPR,ArF 감광액,
+M_EUVPR,EUV 감광액,공급사가 소수
+M_MASK,포토마스크와 블랭크,
+M_ETCHGAS,식각 가스,CF계열과 HBr 등
+M_HF,고순도 불산,
+M_PRECURSOR,High-k와 증착 전구체,
+M_WF6,육불화텅스텐(WF6),워드라인 채움. 몰리브덴으로 일부 전환 중
+M_TARGET,스퍼터링 타깃,
+M_SLURRY,CMP 슬러리와 패드,
+M_PROBE,프로브 카드,소모성 검사 부품
+M_CUPLATE,구리 도금액,
+M_TBM,임시 접착제,
+M_BUMP,마이크로 범프 소재,
+M_NCF,비전도성 필름(NCF),TC-NCF 방식에 사용
+M_MUF,몰디드 언더필(MUF),MR-MUF 방식에 사용
+M_SUBST,패키지 기판,
+M_EMC,봉지재(EMC),
+M_WIRE,본딩 와이어,
+M_PCB,모듈 PCB,
+M_RCD,모듈용 버퍼와 전원 칩,RCD와 DB와 PMIC
+M_CTRL,SSD 컨트롤러,

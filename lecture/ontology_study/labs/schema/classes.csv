@@ -1,0 +1,37 @@
+id,label,subClassOf,module,comment
+Organization,조직,,시장과 고객,
+Company,실제 기업,Organization,시장과 고객,공개 정보 층
+Account,거래처 (가상),Organization,시장과 고객,가온메모리의 가상 거래처
+Segment,고객 세그먼트,,시장과 고객,
+Platform,고객 플랫폼,,시장과 고객,메모리가 들어가는 고객 제품
+ProductFamily,제품군,,제품과 기술,
+VendorProduct,시중 제품,,제품과 기술,실제 제조사 제품
+SKU,판매 품목 (가상),,제품과 기술,가온메모리 품목
+TechNode,공정 세대,,제품과 기술,
+Site,사업장,,생산과 공급,
+PublicFab,실제 팹,Site,생산과 공급,
+OwnSite,가온 사업장 (가상),Site,생산과 공급,
+ProcessStep,공정 단계,,생산과 공급,
+Material,소재와 부품,,생산과 공급,
+Equipment,장비 유형,,생산과 공급,
+MaterialStock,자재 재고,,생산과 공급,
+SupplyPlan,분기 공급계획,,생산과 공급,
+Inventory,제품 재고,,생산과 공급,
+Quarter,분기,,수요와 계획,
+Forecast,수요예측,,수요와 계획,
+Contract,계약,,계약과 가격,
+LongTermAgreement,장기공급계약(LTA),Contract,계약과 가격,
+QuarterlyContract,분기계약,Contract,계약과 가격,
+SpotDeal,현물거래,Contract,계약과 가격,
+Quote,견적,,계약과 가격,
+ApprovalRule,할인 승인 규칙,,계약과 가격,
+Opportunity,영업 기회,,영업 활동,
+Trip,출장,,영업 활동,
+Event,행사와 전시회,,영업 활동,
+Claim,고객 이슈,,영업 활동,
+Employee,담당자 (가상),,영업 활동,
+MarketFact,시장 사실,,시장조사와 규제,
+Source,출처,,시장조사와 규제,
+Regulation,규제,,시장조사와 규제,
+WorkProcess,업무 프로세스,,업무와 AX,
+AXCase,AX 과제,,업무와 AX,

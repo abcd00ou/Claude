@@ -1,0 +1,594 @@
+@prefix mb: <http://example.org/membiz#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+mb:AXCase a owl:Class ;
+    rdfs:label "AX 과제"@ko ;
+    mb:module "업무와 AX" .
+
+mb:ApprovalRule a owl:Class ;
+    rdfs:label "할인 승인 규칙"@ko ;
+    mb:module "계약과 가격" .
+
+mb:Claim a owl:Class ;
+    rdfs:label "고객 이슈"@ko ;
+    mb:module "영업 활동" .
+
+mb:Forecast a owl:Class ;
+    rdfs:label "수요예측"@ko ;
+    mb:module "수요와 계획" .
+
+mb:Inventory a owl:Class ;
+    rdfs:label "제품 재고"@ko ;
+    mb:module "생산과 공급" .
+
+mb:LongTermAgreement a owl:Class ;
+    rdfs:label "장기공급계약(LTA)"@ko ;
+    mb:module "계약과 가격" ;
+    rdfs:subClassOf mb:Contract .
+
+mb:MarketFact a owl:Class ;
+    rdfs:label "시장 사실"@ko ;
+    mb:module "시장조사와 규제" .
+
+mb:MaterialStock a owl:Class ;
+    rdfs:label "자재 재고"@ko ;
+    mb:module "생산과 공급" .
+
+mb:Platform a owl:Class ;
+    rdfs:label "고객 플랫폼"@ko ;
+    mb:module "시장과 고객" .
+
+mb:PublicFab a owl:Class ;
+    rdfs:label "실제 팹"@ko ;
+    mb:module "생산과 공급" ;
+    rdfs:subClassOf mb:Site .
+
+mb:QuarterlyContract a owl:Class ;
+    rdfs:label "분기계약"@ko ;
+    mb:module "계약과 가격" ;
+    rdfs:subClassOf mb:Contract .
+
+mb:Quote a owl:Class ;
+    rdfs:label "견적"@ko ;
+    mb:module "계약과 가격" .
+
+mb:Regulation a owl:Class ;
+    rdfs:label "규제"@ko ;
+    mb:module "시장조사와 규제" .
+
+mb:SpotDeal a owl:Class ;
+    rdfs:label "현물거래"@ko ;
+    mb:module "계약과 가격" ;
+    rdfs:subClassOf mb:Contract .
+
+mb:SupplyPlan a owl:Class ;
+    rdfs:label "분기 공급계획"@ko ;
+    mb:module "생산과 공급" .
+
+mb:Trip a owl:Class ;
+    rdfs:label "출장"@ko ;
+    mb:module "영업 활동" .
+
+mb:VendorProduct a owl:Class ;
+    rdfs:label "시중 제품"@ko ;
+    mb:module "제품과 기술" .
+
+mb:aboutCompany a owl:ObjectProperty ;
+    rdfs:label "기업에 관한 사실"@ko ;
+    rdfs:range mb:Company .
+
+mb:aboutFamily a owl:ObjectProperty ;
+    rdfs:label "제품군에 관한 사실"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:ageDays a owl:DatatypeProperty ;
+    rdfs:label "경과일"@ko .
+
+mb:approver a owl:DatatypeProperty ;
+    rdfs:label "승인권자"@ko .
+
+mb:axPattern a owl:DatatypeProperty ;
+    rdfs:label "AI 방식"@ko .
+
+mb:bandwidthGBs a owl:DatatypeProperty ;
+    rdfs:label "대역폭(GB/s)"@ko .
+
+mb:buyer a owl:ObjectProperty ;
+    rdfs:label "구매자"@ko ;
+    rdfs:range mb:Account ;
+    owl:inverseOf mb:hasContract .
+
+mb:buyingPattern a owl:DatatypeProperty ;
+    rdfs:label "구매 방식"@ko .
+
+mb:cadence a owl:DatatypeProperty ;
+    rdfs:label "주기"@ko .
+
+mb:capacityBasis a owl:DatatypeProperty ;
+    rdfs:label "용량 근거"@ko .
+
+mb:capacityGB a owl:DatatypeProperty ;
+    rdfs:label "용량(GB)"@ko .
+
+mb:capacityKwpm a owl:DatatypeProperty ;
+    rdfs:label "월 생산능력(천 장)"@ko .
+
+mb:ceilingPrice a owl:DatatypeProperty ;
+    rdfs:label "상한가(cr)"@ko .
+
+mb:city a owl:DatatypeProperty ;
+    rdfs:label "도시"@ko .
+
+mb:claimStatus a owl:DatatypeProperty ;
+    rdfs:label "이슈 상태"@ko .
+
+mb:competitor a owl:ObjectProperty ;
+    rdfs:label "경쟁사"@ko ;
+    rdfs:range mb:Company .
+
+mb:contractStatus a owl:DatatypeProperty ;
+    rdfs:label "계약 상태"@ko .
+
+mb:country a owl:DatatypeProperty ;
+    rdfs:label "국가"@ko .
+
+mb:demandsFamily a owl:ObjectProperty ;
+    rdfs:label "제품군을 필요로 한다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:developedBy a owl:ObjectProperty ;
+    rdfs:label "개발사"@ko ;
+    rdfs:range mb:Company .
+
+mb:dueDate a owl:DatatypeProperty ;
+    rdfs:label "기한"@ko .
+
+mb:duringEvent a owl:ObjectProperty ;
+    rdfs:label "행사 기간"@ko ;
+    rdfs:range mb:Event .
+
+mb:endDate a owl:DatatypeProperty ;
+    rdfs:label "종료일"@ko .
+
+mb:expectedK a owl:DatatypeProperty ;
+    rdfs:label "예상 물량(천 개)"@ko .
+
+mb:exportReview a owl:DatatypeProperty ;
+    rdfs:label "수출통제 심사"@ko .
+
+mb:fabNote a owl:DatatypeProperty ;
+    rdfs:label "팹 설명"@ko .
+
+mb:fabStatus a owl:DatatypeProperty ;
+    rdfs:label "팹 상태"@ko .
+
+mb:familyNote a owl:DatatypeProperty ;
+    rdfs:label "제품군 설명"@ko .
+
+mb:floorPrice a owl:DatatypeProperty ;
+    rdfs:label "하한가(cr)"@ko .
+
+mb:forSku a owl:ObjectProperty ;
+    rdfs:label "품목 대상"@ko ;
+    rdfs:range mb:SKU .
+
+mb:fromAccount a owl:ObjectProperty ;
+    rdfs:label "거래처"@ko ;
+    rdfs:range mb:Account .
+
+mb:grade a owl:DatatypeProperty ;
+    rdfs:label "신뢰 등급"@ko .
+
+mb:hasNextProcess a owl:ObjectProperty ;
+    rdfs:label "다음 업무"@ko ;
+    rdfs:range mb:WorkProcess .
+
+mb:humanGate a owl:DatatypeProperty ;
+    rdfs:label "사람의 확인 지점"@ko .
+
+mb:inQuarter a owl:ObjectProperty ;
+    rdfs:label "분기"@ko ;
+    rdfs:range mb:Quarter .
+
+mb:inSegment a owl:ObjectProperty ;
+    rdfs:label "세그먼트에 속한다"@ko ;
+    rdfs:range mb:Segment .
+
+mb:judgedK a owl:DatatypeProperty ;
+    rdfs:label "판단 수요(천 개)"@ko .
+
+mb:kpi a owl:DatatypeProperty ;
+    rdfs:label "핵심 지표"@ko .
+
+mb:leadTimeWeeks a owl:DatatypeProperty ;
+    rdfs:label "제조 기간(주)"@ko .
+
+mb:listPrice a owl:DatatypeProperty ;
+    rdfs:label "기준단가(cr)"@ko .
+
+mb:madeAt a owl:ObjectProperty ;
+    rdfs:label "전공정 사업장"@ko ;
+    rdfs:range mb:OwnSite .
+
+mb:madeBy a owl:ObjectProperty ;
+    rdfs:label "제조사"@ko ;
+    rdfs:range mb:Company .
+
+mb:madeOn a owl:ObjectProperty ;
+    rdfs:label "공정 세대로 만든다"@ko ;
+    rdfs:range mb:TechNode .
+
+mb:managedBy a owl:ObjectProperty ;
+    rdfs:label "담당자"@ko ;
+    rdfs:range mb:Employee ;
+    owl:inverseOf mb:manages .
+
+mb:materialNote a owl:DatatypeProperty ;
+    rdfs:label "소재 설명"@ko .
+
+mb:maxDiscountPct a owl:DatatypeProperty ;
+    rdfs:label "최대 할인율(%)"@ko .
+
+mb:memoryPerUnitGB a owl:DatatypeProperty ;
+    rdfs:label "대당 메모리(GB)"@ko .
+
+mb:metric a owl:DatatypeProperty ;
+    rdfs:label "지표"@ko .
+
+mb:nameEn a owl:DatatypeProperty ;
+    rdfs:label "영문명"@ko .
+
+mb:needsClass a owl:ObjectProperty ;
+    rdfs:label "필요한 정보"@ko .
+
+mb:next a owl:ObjectProperty ;
+    rdfs:label "다음 분기"@ko ;
+    rdfs:range mb:Quarter .
+
+mb:nextAction a owl:DatatypeProperty ;
+    rdfs:label "다음 할 일"@ko .
+
+mb:nextArrival a owl:DatatypeProperty ;
+    rdfs:label "다음 입고일"@ko .
+
+mb:nodeNote a owl:DatatypeProperty ;
+    rdfs:label "공정 세대 설명"@ko .
+
+mb:nodeType a owl:DatatypeProperty ;
+    rdfs:label "공정 종류"@ko .
+
+mb:note a owl:DatatypeProperty ;
+    rdfs:label "비고"@ko .
+
+mb:noticeDate a owl:DatatypeProperty ;
+    rdfs:label "갱신 통보 기한"@ko .
+
+mb:ofFamily a owl:ObjectProperty ;
+    rdfs:label "제품군이다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:ofMaterial a owl:ObjectProperty ;
+    rdfs:label "소재 대상"@ko ;
+    rdfs:range mb:Material .
+
+mb:offersEquipment a owl:ObjectProperty ;
+    rdfs:label "장비를 공급한다"@ko ;
+    rdfs:range mb:Equipment .
+
+mb:offersMaterial a owl:ObjectProperty ;
+    rdfs:label "소재를 공급한다"@ko ;
+    rdfs:range mb:Material .
+
+mb:onHandDays a owl:DatatypeProperty ;
+    rdfs:label "보유일수"@ko .
+
+mb:operatedBy a owl:ObjectProperty ;
+    rdfs:label "운영사"@ko ;
+    rdfs:range mb:Company ;
+    owl:inverseOf mb:operates .
+
+mb:opportunityStage a owl:DatatypeProperty ;
+    rdfs:label "영업 단계"@ko .
+
+mb:ownerTeam a owl:DatatypeProperty ;
+    rdfs:label "주관 조직"@ko .
+
+mb:packagedAt a owl:ObjectProperty ;
+    rdfs:label "후공정 사업장"@ko ;
+    rdfs:range mb:OwnSite .
+
+mb:period a owl:DatatypeProperty ;
+    rdfs:label "기간"@ko .
+
+mb:pinSpeedGbps a owl:DatatypeProperty ;
+    rdfs:label "핀 속도(Gbps)"@ko .
+
+mb:platformNote a owl:DatatypeProperty ;
+    rdfs:label "플랫폼 설명"@ko .
+
+mb:prepaymentPct a owl:DatatypeProperty ;
+    rdfs:label "선급금 비율(%)"@ko .
+
+mb:priceType a owl:DatatypeProperty ;
+    rdfs:label "가격 방식"@ko .
+
+mb:processNote a owl:DatatypeProperty ;
+    rdfs:label "공정 설명"@ko .
+
+mb:produces a owl:ObjectProperty ;
+    rdfs:label "생산한다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:productNote a owl:DatatypeProperty ;
+    rdfs:label "제품 설명"@ko .
+
+mb:productStatus a owl:DatatypeProperty ;
+    rdfs:label "제품 상태"@ko .
+
+mb:published a owl:DatatypeProperty ;
+    rdfs:label "발행일"@ko .
+
+mb:publisher a owl:DatatypeProperty ;
+    rdfs:label "발행처"@ko .
+
+mb:purpose a owl:DatatypeProperty ;
+    rdfs:label "목적"@ko .
+
+mb:quantityK a owl:DatatypeProperty ;
+    rdfs:label "수량(천 개)"@ko .
+
+mb:quarterlyMinK a owl:DatatypeProperty ;
+    rdfs:label "분기 최소물량(천 개)"@ko .
+
+mb:quoteDate a owl:DatatypeProperty ;
+    rdfs:label "견적일"@ko .
+
+mb:quoteStatus a owl:DatatypeProperty ;
+    rdfs:label "견적 상태"@ko .
+
+mb:quotedPrice a owl:DatatypeProperty ;
+    rdfs:label "제시단가(cr)"@ko .
+
+mb:raisedOn a owl:DatatypeProperty ;
+    rdfs:label "접수일"@ko .
+
+mb:readinessScore a owl:DatatypeProperty ;
+    rdfs:label "준비도 점수"@ko .
+
+mb:readsClass a owl:ObjectProperty ;
+    rdfs:label "읽는 정보"@ko .
+
+mb:relatedTo a owl:ObjectProperty ;
+    rdfs:label "관련 영업 기회"@ko ;
+    rdfs:range mb:Opportunity .
+
+mb:relevantSegment a owl:ObjectProperty ;
+    rdfs:label "관련 세그먼트"@ko ;
+    rdfs:range mb:Segment .
+
+mb:requestedK a owl:DatatypeProperty ;
+    rdfs:label "고객 요청량(천 개)"@ko .
+
+mb:requiresProcess a owl:ObjectProperty ;
+    rdfs:label "공정을 거친다"@ko ;
+    rdfs:range mb:ProcessStep .
+
+mb:restrictsCountry a owl:DatatypeProperty ;
+    rdfs:label "국가를 제한한다"@ko .
+
+mb:restrictsFamily a owl:ObjectProperty ;
+    rdfs:label "제품군을 제한한다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:riskLevel a owl:DatatypeProperty ;
+    rdfs:label "위험 수준"@ko .
+
+mb:role a owl:DatatypeProperty ;
+    rdfs:label "역할"@ko .
+
+mb:ruleEffect a owl:DatatypeProperty ;
+    rdfs:label "규제 효과"@ko .
+
+mb:safetyDays a owl:DatatypeProperty ;
+    rdfs:label "안전일수"@ko .
+
+mb:severity a owl:DatatypeProperty ;
+    rdfs:label "심각도"@ko .
+
+mb:siteRole a owl:DatatypeProperty ;
+    rdfs:label "사업장 역할"@ko .
+
+mb:skuStatus a owl:DatatypeProperty ;
+    rdfs:label "품목 상태"@ko .
+
+mb:source a owl:ObjectProperty ;
+    rdfs:label "출처"@ko ;
+    rdfs:range mb:Source .
+
+mb:stage a owl:DatatypeProperty ;
+    rdfs:label "공정 구간"@ko .
+
+mb:startDate a owl:DatatypeProperty ;
+    rdfs:label "시작일"@ko .
+
+mb:stepOrder a owl:DatatypeProperty ;
+    rdfs:label "공정 순서"@ko .
+
+mb:stockAt a owl:ObjectProperty ;
+    rdfs:label "보관 사업장"@ko ;
+    rdfs:range mb:OwnSite .
+
+mb:stockStage a owl:DatatypeProperty ;
+    rdfs:label "재고 구분"@ko .
+
+mb:subFamilyOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "제품군의 하위이다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:supplierCode a owl:DatatypeProperty ;
+    rdfs:label "공급처(가상)"@ko .
+
+mb:supplyK a owl:DatatypeProperty ;
+    rdfs:label "공급량(천 개)"@ko .
+
+mb:supportsProcess a owl:ObjectProperty ;
+    rdfs:label "지원 업무"@ko ;
+    rdfs:range mb:WorkProcess .
+
+mb:takeOrPay a owl:DatatypeProperty ;
+    rdfs:label "인수 의무"@ko .
+
+mb:targetQuarter a owl:ObjectProperty ;
+    rdfs:label "목표 분기"@ko ;
+    rdfs:range mb:Quarter .
+
+mb:team a owl:DatatypeProperty ;
+    rdfs:label "소속"@ko .
+
+mb:tier a owl:DatatypeProperty ;
+    rdfs:label "거래처 등급"@ko .
+
+mb:traveler a owl:ObjectProperty ;
+    rdfs:label "출장자"@ko ;
+    rdfs:range mb:Employee .
+
+mb:tripStatus a owl:DatatypeProperty ;
+    rdfs:label "출장 상태"@ko .
+
+mb:unit a owl:DatatypeProperty ;
+    rdfs:label "단위"@ko .
+
+mb:url a owl:DatatypeProperty ;
+    rdfs:label "주소"@ko .
+
+mb:usesEquipment a owl:ObjectProperty ;
+    rdfs:label "장비를 쓴다"@ko ;
+    rdfs:range mb:Equipment .
+
+mb:usesFamily a owl:ObjectProperty ;
+    rdfs:label "제품군을 탑재한다"@ko ;
+    rdfs:range mb:ProductFamily .
+
+mb:usesMaterial a owl:ObjectProperty ;
+    rdfs:label "소재를 쓴다"@ko ;
+    rdfs:range mb:Material ;
+    owl:inverseOf mb:usedIn .
+
+mb:valueHigh a owl:DatatypeProperty ;
+    rdfs:label "값(상한)"@ko .
+
+mb:valueLow a owl:DatatypeProperty ;
+    rdfs:label "값(하한)"@ko .
+
+mb:valueScore a owl:DatatypeProperty ;
+    rdfs:label "효과 점수"@ko .
+
+mb:visits a owl:ObjectProperty ;
+    rdfs:label "방문한다"@ko ;
+    rdfs:range mb:Account .
+
+mb:waferKwpm a owl:DatatypeProperty ;
+    rdfs:label "월 투입(천 장)"@ko .
+
+mb:winProbability a owl:DatatypeProperty ;
+    rdfs:label "수주 확률(%)"@ko .
+
+mb:writesClass a owl:ObjectProperty ;
+    rdfs:label "만드는 정보"@ko .
+
+mb:Event a owl:Class ;
+    rdfs:label "행사와 전시회"@ko ;
+    mb:module "영업 활동" .
+
+mb:Opportunity a owl:Class ;
+    rdfs:label "영업 기회"@ko ;
+    mb:module "영업 활동" .
+
+mb:SKU a owl:Class ;
+    rdfs:label "판매 품목 (가상)"@ko ;
+    mb:module "제품과 기술" .
+
+mb:Source a owl:Class ;
+    rdfs:label "출처"@ko ;
+    mb:module "시장조사와 규제" .
+
+mb:TechNode a owl:Class ;
+    rdfs:label "공정 세대"@ko ;
+    mb:module "제품과 기술" .
+
+mb:hasContract a owl:ObjectProperty ;
+    rdfs:label "계약을 가진다"@ko ;
+    rdfs:range mb:Contract .
+
+mb:manages a owl:ObjectProperty ;
+    rdfs:label "담당한다"@ko .
+
+mb:operates a owl:ObjectProperty ;
+    rdfs:label "운영한다"@ko ;
+    rdfs:range mb:Site .
+
+mb:usedIn a owl:ObjectProperty ;
+    rdfs:label "공정에 쓰인다"@ko ;
+    rdfs:range mb:ProcessStep .
+
+mb:Employee a owl:Class ;
+    rdfs:label "담당자 (가상)"@ko ;
+    mb:module "영업 활동" .
+
+mb:Equipment a owl:Class ;
+    rdfs:label "장비 유형"@ko ;
+    mb:module "생산과 공급" .
+
+mb:Organization a owl:Class ;
+    rdfs:label "조직"@ko ;
+    mb:module "시장과 고객" .
+
+mb:ProcessStep a owl:Class ;
+    rdfs:label "공정 단계"@ko ;
+    mb:module "생산과 공급" .
+
+mb:Segment a owl:Class ;
+    rdfs:label "고객 세그먼트"@ko ;
+    mb:module "시장과 고객" .
+
+mb:WorkProcess a owl:Class ;
+    rdfs:label "업무 프로세스"@ko ;
+    mb:module "업무와 AX" .
+
+mb:Account a owl:Class ;
+    rdfs:label "거래처 (가상)"@ko ;
+    mb:module "시장과 고객" ;
+    rdfs:subClassOf mb:Organization .
+
+mb:Material a owl:Class ;
+    rdfs:label "소재와 부품"@ko ;
+    mb:module "생산과 공급" .
+
+mb:OwnSite a owl:Class ;
+    rdfs:label "가온 사업장 (가상)"@ko ;
+    mb:module "생산과 공급" ;
+    rdfs:subClassOf mb:Site .
+
+mb:Quarter a owl:Class ;
+    rdfs:label "분기"@ko ;
+    mb:module "수요와 계획" .
+
+mb:Site a owl:Class ;
+    rdfs:label "사업장"@ko ;
+    mb:module "생산과 공급" .
+
+mb:Contract a owl:Class ;
+    rdfs:label "계약"@ko ;
+    mb:module "계약과 가격" .
+
+mb:Company a owl:Class ;
+    rdfs:label "실제 기업"@ko ;
+    mb:module "시장과 고객" ;
+    rdfs:subClassOf mb:Organization .
+
+mb:ProductFamily a owl:Class ;
+    rdfs:label "제품군"@ko ;
+    mb:module "제품과 기술" .
+

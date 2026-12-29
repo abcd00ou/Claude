@@ -1,0 +1,15 @@
+id,label,demandsFamily,buyingPattern
+SEG_CSP,대형 클라우드(CSP),RDIMM;MRDIMM;CXLMEM;SOCAMM2;ESSD_TLC;ESSD_QLC;HBM,다년 장기계약과 선급금. 자체 인증 절차가 길다
+SEG_NEO,AI 특화 클라우드와 AI 연구소,RDIMM;ESSD_TLC;ESSD_QLC,서버 업체를 통한 간접 구매가 많고 자금 사정에 민감하다
+SEG_AICHIP,AI 가속기와 맞춤형 칩,HBM;GDDR7;SOCAMM2,로드맵 2년 전부터 공동 개발하고 인증 후 물량을 확정한다
+SEG_SERVER,서버 제조사와 ODM,RDIMM;MRDIMM;ESSD_TLC;CXLMEM,분기 가격 협상과 최종 고객의 지정 구매가 섞여 있다
+SEG_STORAGE,스토리지 업체,ESSD_TLC;ESSD_QLC;RDIMM,펌웨어 인증과 장기 공급 보증을 중시한다
+SEG_PC,PC 제조사,DDR5;LPDDR5X;CSSD,월 또는 분기 고정거래가 협상
+SEG_MOBILE,스마트폰 제조사,LPDDR5X;LPDDR6;UFS;EMMC,신모델 일정에 맞춘 설계 반영과 분기 가격 협상
+SEG_CONSUMER,게임기와 가전,GDDR7;LPDDR5X;CSSD;EMMC;DDR4,제품 수명이 길어 단가 안정을 원한다
+SEG_AUTO,완성차와 차량 부품사,LPDDR5X;UFS;EMMC;DDR4,긴 인증과 10년 안팎의 공급 보증
+SEG_NETWORK,통신과 네트워크 장비,DDR4;DDR5;HBM,소량 다품종과 긴 수명
+SEG_CHANNEL,모듈 업체와 유통,DDR5;DDR4;CSSD;NAND,현물 시세에 민감하고 재고를 직접 보유한다
+SEG_INDUSTRIAL,산업용과 보안과 의료,DDR4;EMMC;CSSD,구세대 제품의 장기 공급이 중요하다
+SEG_MAKER,메모리 제조사,,경쟁사
+SEG_SUPPLIER,소재 부품 장비와 외주,,공급망

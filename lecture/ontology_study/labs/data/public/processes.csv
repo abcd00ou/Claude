@@ -1,0 +1,20 @@
+id,label,stage,stepOrder,usesMaterial,usesEquipment,processNote
+P_WAFER,웨이퍼 준비,전공정,1,M_WAFER,,실리콘 기판을 받아 세정한다
+P_OXID,산화와 확산,전공정,2,M_GAS,E_FURNACE,절연막을 만들고 불순물을 확산시킨다
+P_ARF,ArF 노광,전공정,3,M_ARFPR;M_MASK,E_SCANNER;E_TRACK,빛으로 회로를 옮긴다
+P_EUV,EUV 노광,전공정,4,M_EUVPR;M_MASK,E_EUV;E_TRACK,미세 층을 한 번에 그린다
+P_ETCH,식각,전공정,5,M_ETCHGAS;M_HF,E_ETCH,필요 없는 부분을 깎는다
+P_HARC,고종횡비 채널 식각,전공정,6,M_ETCHGAS,E_ETCH,3D NAND의 깊은 구멍을 뚫는다
+P_DEPO,박막 증착,전공정,7,M_PRECURSOR,E_DEPO,얇은 막을 쌓는다
+P_METAL,금속 배선,전공정,8,M_WF6;M_TARGET,E_DEPO,셀과 회로를 잇는다
+P_CMP,CMP 평탄화,전공정,9,M_SLURRY,E_CMP,표면을 평평하게 간다
+P_EDS,웨이퍼 테스트,전공정,10,M_PROBE,E_TESTER,웨이퍼 상태에서 양품을 고른다
+P_BASE,HBM 베이스 다이 제조,후공정,11,M_WAFER,E_SCANNER,적층 맨 아래의 로직 다이를 만든다
+P_TSV,TSV 형성,후공정,12,M_CUPLATE,E_ETCH;E_DEPO,다이를 관통하는 전극을 만든다
+P_THIN,웨이퍼 박막화,후공정,13,M_TBM,E_GRIND,쌓을 수 있도록 얇게 간다
+P_STACK,적층 본딩,후공정,14,M_BUMP;M_NCF,E_BONDER,다이를 정렬해 쌓는다
+P_MOLD,몰딩과 언더필,후공정,15,M_MUF,E_MOLD,틈을 채우고 보호한다
+P_KGSD,HBM 최종 테스트,후공정,16,M_PROBE,E_TESTER,쌓은 스택의 성능을 확인한다
+P_PKG,일반 패키징,후공정,17,M_SUBST;M_EMC;M_WIRE,E_MOLD;E_DICER,칩을 기판에 얹고 감싼다
+P_TEST,패키지 테스트,후공정,18,,E_TESTER;E_HANDLER,온도와 속도 조건에서 검사한다
+P_MODULE,모듈과 SSD 조립,후공정,19,M_PCB;M_RCD;M_CTRL,E_SMT,기판에 여러 칩을 실장한다

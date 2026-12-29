@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>온톨로지 2주 강의안</title>
-<meta name="claude:search" content="온톨로지를 2주 동안 공부해 강의할 수준까지 가는 한국어 강의안. LLM의 외부 지식 활용, RAG, 에이전트, 온톨로지 개념과 종류, RDF, OWL, SHACL, SPARQL, Cypher, GraphRAG를 14일로 나눠 목표, 목차, 강의안, 예상 결과, 과제, 참고 자료를 싣는다. 단계별 지식그래프 그림, 실습 코드, 일차별 완료 체크, 진로 청사진이 있다.">
+<meta name="claude:search" content="메모리 반도체 회사의 영업과 마케팅 업무를 예제로 온톨로지를 배우는 한국어 2주 강의안. 14일의 목표, 목차, 강의안, 예상 결과, 과제, 참고 자료와 실습 10개를 싣는다. 자재, 생산, 공급, 재고, 수요, 가격, 계약, 출장, 시장조사, AX를 잇는 업무 질문 32개의 결과와 실제 기업, 팹, 제품, 시장 사실을 찾아보는 표, 단계별 지식그래프 그림, 일차별 완료 체크, 진로 청사진이 있다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5b5a63,#a5a5b8);--acc:light-dark(#1d2bd8,#98a2ff);--fill:#1d2bd8;--soft:light-dark(#eeeff4,#191b2b);--line:light-dark(#d5d6de,#34364c)}
@@ -16,7 +16,7 @@ a{color:var(--acc);text-underline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:48px}
 .hero p{max-width:34em}
 .demo{background:var(--fill);color:#fff;padding:20px}
-.demo svg{display:block;width:100%;height:400px}
+.demo svg{display:block;width:100%;height:452px;margin-top:8px}
 .demo p{margin:10px 0 0;font-size:15px;line-height:1.6}
 .qs{display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-align:start;line-height:1.35}
@@ -32,6 +32,13 @@ button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px s
 .plan label{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);padding-block:6px}
 .plan input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
 .plan label a{color:inherit;text-decoration:none}.plan label a:hover{text-decoration:underline}
+.case{padding-block:52px}.case h2{margin-bottom:14px}.case h3{font-size:20px;margin:44px 0 6px}.case>p,.res>p{max-width:46em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:24px 0;padding:0;list-style:none}.flow li{background:var(--soft);padding:14px 16px;font-size:15px;line-height:1.5}.flow b{display:block;font-size:16.5px}.flow li.k{background:var(--fill);color:#fff}
+.ex{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;margin-top:18px}
+.ql{max-height:600px;overflow-y:auto;border-block:1px solid var(--line)}.ql b{display:block;padding:14px 0 4px;color:var(--mut);font-size:14.5px}
+.ql button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);padding:9px 10px 9px 0}.ql button:hover{color:var(--acc)}.ql button[aria-pressed=true]{background:var(--fill);color:#fff;padding-inline:10px}
+.res{overflow-wrap:break-word}.res .cap{font:600 23px/1.35 "Noto Serif KR",serif;margin:0 0 6px}.res .t{max-height:460px;overflow:auto;margin:12px 0}.res thead th{position:sticky;top:0;background:var(--bg)}
+.find{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;max-width:100%}input[type=search]{flex:1 1 220px}
 .prep{background:var(--soft);padding-block:40px}.prep h2{margin-bottom:14px}
 .day{padding-block:60px;border-top:1px solid var(--line)}
 .day header{margin-bottom:28px}.day header span{color:var(--acc);font-weight:600}
@@ -50,58 +57,81 @@ pre{overflow-x:auto;background:var(--soft);padding:16px;margin:0;line-height:1.6
 .run pre{background:#14162a;color:#eceaf2}.run span{font-size:14px;color:var(--mut)}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details p{margin:0 0 16px}details .box{margin-top:4px}
 .lad div{padding:9px 14px;margin-bottom:4px;background:var(--soft);line-height:1.5}.lad div:last-child{background:var(--fill);color:#fff}
-.bar{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}.bar i{display:block;font-style:normal;background:var(--fill);color:#fff;padding:5px 10px;font-size:15px}.bar i.o{background:var(--soft);color:var(--ink);margin-bottom:2px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;margin-bottom:8px}.bar i{display:block;font-style:normal;background:var(--fill);color:#fff;padding:5px 8px;font-size:15px;white-space:nowrap;min-width:3.2em}.bar span{font-size:14px;color:var(--mut)}
 .bp{background:var(--soft);padding-block:60px;margin-top:20px}.bp h2{margin-bottom:20px}.bp h3{font-size:20px;margin:36px 0 10px}
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:32px 0}.road div{background:var(--bg);padding:20px}.road div:first-child{background:var(--fill);color:#fff}
 .road b{font:600 22px/1.3 "Noto Serif KR",serif;display:block;margin-bottom:10px}.road p{margin:0 0 12px;font-size:15.5px;line-height:1.65}.road p:last-child{margin:0}
 .src{padding-block:44px;font-size:15.5px}.src h2{font-size:24px;margin-bottom:10px}.src li,.src p{max-width:50em}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}.ql{max-height:290px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.plan,.part,.road{grid-template-columns:minmax(0,1fr)}.plan b{margin-top:16px}.day{padding-block:44px}
-.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}}
+.stack thead,.stack td:empty{display:none!important}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}}
 </style></head><body>
 <main>
 <div class="w hero"><div>
-<h1>온톨로지 2주 강의안</h1>
-<p>AI가 외부 지식을 쓰는 방법에서 출발해, 온톨로지를 직접 만들고, 마지막 날 60분 강의를 합니다.</p>
+<h1>메모리 영업으로 배우는 온톨로지</h1>
+<p>2주 동안 AI가 외부 지식을 쓰는 방법에서 출발해, 메모리 회사의 영업과 마케팅 업무를 온톨로지로 만들고, 마지막 날 60분 강의를 합니다.</p>
 <p>핵심은 한 줄입니다. <b>비슷한 문장을 찾는 것만으로는 이어진 사실을 따라갈 수 없고, 온톨로지는 그 연결과 뜻을 기계가 읽게 적은 약속입니다.</b></p>
 <p>그림에서 질문을 바꿔 보세요. 같은 질문을 텍스트 검색에 넣었을 때의 결과도 함께 나옵니다.</p>
 </div>
-<div class="demo"><div class="qs" id="qs"></div><svg id="g" role="img" aria-label="가상 반도체 공급망 지식그래프"></svg><button id="step">한 단계씩 따라가기</button><p id="say" aria-live="polite"></p></div></div>
+<div class="demo"><div class="qs" id="qs"></div><svg id="g" role="img" aria-label="자재에서 고객 계약과 출장까지 이어지는 지식그래프"></svg><button id="step">한 단계씩 따라가기</button><p id="say" aria-live="polite"></p></div></div>
 <nav class="nav" aria-label="일차 이동"><div class="w">{{NAV}}</div></nav>
+<section class="w case" id="case"><h2>예제: 가온메모리의 영업과 마케팅</h2>
+<p>가온메모리는 실습을 위해 만든 <b>가상의 메모리 회사</b>입니다. 자재가 들어와 고객에게 팔리고 다음 전략이 정해지기까지 16개 업무를 1,099개 개체와 9천여 개 사실로 연결했습니다. 기준일은 2026년 12월 28일입니다.</p>
+<p>자료는 두 층입니다. <b>공개 층</b>은 실제 기업 274곳, 팹 30곳, 시중 제품 19종, 시장 사실 26건이고 출처와 신뢰 등급이 붙어 있습니다. <b>가상 층</b>은 가온메모리의 거래처 27곳, 계약 65건, 수요예측, 재고, 견적, 출장으로 모두 지어낸 값입니다. 실제 기업에는 가상 거래를 붙이지 않았습니다.</p>
+<ol class="flow"><li><b>자재 투입</b>소재 23종, 공정 19단계, 안전일수</li><li><b>생산과 공급</b>공정 세대, 웨이퍼 투입, 수율, 품목 17종</li><li><b>재고</b>완제품과 재공, 경과일, 제안 후보</li><li><b>수요</b>고객 요청량과 판단량, 네 분기</li><li><b>가격과 계약</b>견적, 승인 한도, 장기계약, 통보 기한</li><li><b>출장과 고객 이슈</b>방문, 영업 기회, 미해결 이슈, 전시회</li><li><b>시장조사와 규제</b>점유율, 경쟁 팹, 출처 등급, 수출통제</li><li class="k"><b>AX</b>과제 15개와 사람의 확인 지점</li></ol>
+<h3>업무 질문 32개</h3><p>질문을 고르면 그래프에 실제로 질의해 얻은 결과가 나옵니다. 단위 K는 천 개, cr은 가상 통화입니다.</p>
+<div class="ex"><div class="ql" id="ql"></div><div class="res" id="res" aria-live="polite"></div></div>
+<h3>공개 자료 찾아보기</h3><p>기업 목록은 메모리를 살 만한 업종과 공급망으로 나눈 것이며 <b>실제 거래 관계를 확인한 명단이 아닙니다.</b> 등급은 A 회사 발표와 공시, B 조사기관과 주요 언론, C 2차 자료, D 확인하지 않은 일반 지식입니다.</p>
+<div class="find"><select id="ds" aria-label="자료 종류"></select><input type="search" id="kw" aria-label="검색어" placeholder="이름, 국가, 세그먼트로 찾기"></div><div class="res" id="dir"></div>
+</section>
 <section class="w plan" id="plan"><h2>14일 일정</h2><p>하루 90~120분을 기준으로 짰습니다. 강의안 40분, 참고 자료 30분, 과제 40분 정도입니다. 마친 날을 표시하면 이 브라우저에 저장됩니다.</p>{{PLAN}}</section>
-<section class="prep"><div class="w"><h2>준비물</h2><p>개념 부분은 컴퓨터 없이 읽을 수 있습니다. 실습에는 Python과 아래 라이브러리가 필요하고, LLM API 키는 필요 없습니다. 실습 코드는 각 일차의 '전체 코드'에서 복사해 같은 폴더에 표시된 파일명으로 저장합니다. 실행 결과는 모두 Python 3.13에서 실제로 돌려 얻은 출력이고, 회사와 제품 이름은 모두 가상입니다.</p><div class="box"><button class="cp">복사</button><pre><code>python -m venv .venv
+<section class="prep"><div class="w"><h2>준비물</h2><p>개념 부분은 컴퓨터 없이 읽을 수 있습니다. 실습에는 Python과 아래 라이브러리가 필요하고, LLM API 키는 필요 없습니다. 코드와 데이터 전체는 이 강의안을 만든 저장소의 <code>lecture/ontology_study/labs</code> 폴더에 있습니다. 실행 결과는 모두 Python 3.13에서 실제로 돌려 얻은 출력입니다.</p><div class="box"><button class="cp">복사</button><pre><code>cd lecture/ontology_study/labs
+python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install rdflib==7.6.0 owlrl==7.6.2 pyshacl==0.40.2 kuzu==0.11.3
-python lab1_text_rag.py</code></pre></div></div></section>
+pip install -r requirements.txt
+python ask.py                    # 업무 질문 32개를 모두 실행
+python ask.py Q05                # 질문 하나의 결과 보기</code></pre></div></div></section>
 <div class="w">{{DAYS}}</div>
 <section class="bp" id="blueprint"><div class="w"><h2>마스터한 뒤의 청사진</h2>{{BLUEPRINT}}</div></section>
 <section class="w src"><h2>자료를 어떻게 확인했나</h2><ul>
 <li>참고 링크는 2026년 12월 29일 웹 검색으로 찾았습니다. 작성 환경에서 외부 페이지가 차단되어 <b>영상을 재생하거나 원문 전체를 읽지는 못했습니다.</b> 설명은 검색 결과의 제목과 소개, 일반 지식에 근거합니다.</li>
+<li>기업, 팹, 제품, 시장 수치도 같은 방식으로 모았습니다. 자료마다 값이 다른 항목이 있고, C와 D 등급은 인용하기 전에 원문 확인이 필요합니다. 팹 용량은 대부분 회사 발표가 아니라 추정치입니다.</li>
+<li>가온메모리의 단가, 물량, 수율, 다이 수, 계약 조건은 모두 지어낸 값입니다. 실제 회사의 수치를 짐작하는 근거로 쓰면 안 됩니다.</li>
 <li>논문 수치는 검색 결과에 나온 초록과 요약에서 옮겼습니다. 강의에 인용하기 전에 원문에서 한 번 확인하세요.</li>
 <li>제품 기능과 W3C 표준의 상태는 계속 바뀝니다.</li></ul></section>
 </main>
+<script type="application/json" id="D">{{DATA}}</script>
 <script>{
 const $=i=>document.getElementById(i);
 for(const c of document.querySelectorAll('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
-const N={h:['한빛소재',.24,0],d:['다온기판',.76,0],f:['절연필름',.24,1],s:['패키지기판',.6,2],x:['메모리X',.17,3],y:['메모리Y',.5,3],z:['메모리Z',.83,3],n:['노바클라우드',.17,4],o:['오리온서버',.5,4],p:['파인모바일',.83,4]};
-const E=[['h','f','공급'],['d','s','공급'],['f','s','구성품'],['s','x','구성품'],['s','y','구성품'],['n','x','구매'],['o','y','구매'],['p','z','구매']];
+const N={m:['EUV 감광액',.34,0],e:['EUV 노광',.34,1],c:['DRAM 1c',.17,2],b:['DRAM 1b',.5,2],z:['DRAM 1z',.83,2],h:['HBM4|36GB',.17,3],r:['RDIMM|64GB',.5,3],d:['DDR4|16Gb',.83,3],H:['가속기|업체 H',.17,4],A:['하이퍼|스케일러 A',.5,4],Y:['네트워크|장비사 Y',.83,4],t:['출장|1월 11일',.34,5],n:['통보 기한|12월 31일',.7,5]};
+const E=[['m','e','소모'],['e','c','포함'],['e','b','포함'],['c','h','제조'],['b','r','제조'],['z','d','제조'],['H','h','계약'],['A','r','계약'],['Y','d','계약'],['t','A','방문'],['A','n','기한']];
 const Q=[
-{q:'한빛소재 공장이 멈추면 영향받는 고객사는?',s:['h','f','s','xy','no'],a:'그래프: 노바클라우드, 오리온서버. 텍스트 검색 상위 3문장에는 고객사 이름이 하나도 없었습니다.'},
-{q:'노바클라우드 제품에 들어가는 소재의 공급사는?',s:['n','x','s','df','h'],a:'그래프: 다온기판, 한빛소재. 텍스트 검색도 두 이름은 찾았지만 근거 사슬은 60%만 갖췄습니다.'},
-{q:'한빛소재 공장은 어느 지역에 있나?',s:['h'],a:'그래프: 답 없음. 지역은 이 모델에 넣지 않았습니다. 텍스트 검색은 "충청"을 바로 찾았습니다.'}];
+{q:'EUV 감광액이 끊기면 어느 고객 계약이 흔들리나?',s:['m','e','cb','hr','HA'],a:'그래프: 장기계약 고객 11곳을 모두 찾았습니다(그림은 두 곳만 표시). 텍스트 검색 상위 5건에는 4곳만 있었습니다.'},
+{q:'하이퍼스케일러 A 출장 전에 먼저 할 일은?',s:['t','A','r','n'],a:'그래프: RDIMM 계약의 갱신 통보 기한(12월 31일)이 출장보다 11일 빠릅니다. 계약과 출장 화면을 따로 보면 놓칩니다.'},
+{q:'하이퍼스케일러 A 구매 담당이 중요하게 보는 것은?',s:['A'],a:'그래프: 답 없음. 면담 내용은 모델에 넣지 않았습니다. 텍스트 검색은 면담 기록에서 "분할 출하 일정의 확실성"을 바로 찾았습니다.'}];
 let q=0,k=9,W=0;
-const draw=()=>{const w=W=$('g').clientWidth,X=n=>N[n][1]*w,Y=n=>26+N[n][2]*87,on=Q[q].s.slice(0,k+1).join('');
+const draw=()=>{const w=W=$('g').clientWidth,X=n=>N[n][1]*w,Y=n=>24+N[n][2]*80,on=Q[q].s.slice(0,k+1).join('');
 let h='';for(const[a,b,l]of E){const o=on.includes(a)&&on.includes(b),mx=(X(a)+X(b))/2,my=(Y(a)+Y(b))/2;
 h+=`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="#fff" stroke-width="${o?4:1}" opacity="${o?1:.45}"/><rect x="${mx-21}" y="${my-11}" width="42" height="21" fill="#1d2bd8"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-size="13" fill="#fff" opacity="${o?1:.75}">${l}</text>`}
-const bw=Math.min(112,w*.31);for(const n in N){const o=on.includes(n);h+=`<rect x="${X(n)-bw/2}" y="${Y(n)-18}" width="${bw}" height="36" fill="${o?'#fff':'#1d2bd8'}" stroke="#fff" stroke-opacity="${o?1:.6}"/><text x="${X(n)}" y="${Y(n)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${o?'#1d2bd8':'#fff'}">${N[n][0]}</text>`}
+const bw=Math.min(118,w*.3);for(const n in N){const o=on.includes(n);h+=`<rect x="${X(n)-bw/2}" y="${Y(n)-22}" width="${bw}" height="44" fill="${o?'#fff':'#1d2bd8'}" stroke="#fff" stroke-opacity="${o?1:.6}"/>${N[n][0].split('|').map((s,i,a)=>`<text x="${X(n)}" y="${Y(n)+5+(a.length>1?i*17-8:0)}" text-anchor="middle" font-size="14" font-weight="600" fill="${o?'#1d2bd8':'#fff'}">${s}</text>`).join('')}`}
 $('g').innerHTML=h;const last=Q[q].s.length-1;
-$('say').textContent=k>=last?Q[q].a:`${k+1}단계: ${[...Q[q].s[k]].map(i=>N[i][0]).join(', ')}`;
+$('say').textContent=k>=last?Q[q].a:`${k+1}단계: ${[...Q[q].s[k]].map(i=>N[i][0].replace('|',i==='A'?'':' ')).join(', ')}`;
 $('step').textContent=k>=last?'한 단계씩 따라가기':'다음 단계';$('step').disabled=last===0;$('step').style.visibility=last?'visible':'hidden';
 [...$('qs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===q))};
 $('qs').innerHTML=Q.map((x,i)=>`<button data-i="${i}">${x.q}</button>`).join('');
 $('qs').onclick=e=>{const b=e.target.closest('button');if(b){q=+b.dataset.i;k=9;draw()}};
 $('step').onclick=()=>{k=k>=Q[q].s.length-1?0:k+1;draw()};
 const ro=new ResizeObserver(()=>{if($('g').clientWidth!==W)draw()});ro.observe($('g'));draw();
+const D=JSON.parse($('D').textContent),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const tb=(c,r)=>`<div class="t"><table class="stack"><thead><tr>${c.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((v,i)=>`<td data-l="${esc(c[i])}">${/^https:/.test(v)?`<a href="${esc(v)}">${esc(new URL(v).hostname)}</a>`:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+let area='';$('ql').innerHTML=D.q.map((x,i)=>(x.area!==area?`<b>${esc(area=x.area)}</b>`:'')+`<button data-i="${i}">${esc(x.title)}</button>`).join('');
+const showQ=i=>{const x=D.q[i];$('res').innerHTML=`<p class="cap">${esc(x.title)}</p><p>${esc(x.note)}</p>${tb(x.cols,x.rows)}<details><summary>${x.id} 질의문 보기</summary><div class="box"><button class="cp">복사</button><pre><code>${esc(x.sparql)}</code></pre></div></details>`;for(const b of $('ql').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.i===i)};
+$('ql').onclick=e=>{const b=e.target.closest('button');if(b){showQ(+b.dataset.i);if(innerWidth<=860)$('res').scrollIntoView()}};showQ(4);
+$('ds').innerHTML=D.d.map((x,i)=>`<option value="${i}">${esc(x[0])} ${x[2].length}</option>`).join('');
+let cap=20;const showD=()=>{const[,c,r]=D.d[$('ds').value],k=$('kw').value.trim().toLowerCase(),f=r.filter(x=>x.join(' ').toLowerCase().includes(k));
+$('dir').innerHTML=`<p>${f.length}건${f.length>cap?` 중 ${cap}건 표시`:''}</p>${f.length?tb(c,f.slice(0,cap)):'<p>맞는 자료가 없습니다. 다른 낱말로 찾아보세요.</p>'}${f.length>cap?'<button id="more">모두 보기</button>':''}`;if($('more'))$('more').onclick=()=>{cap=999;showD()}};
+$('ds').onchange=$('kw').oninput=()=>{cap=20;showD()};showD();
 const K='onto-2w-done';let done=[];try{done=JSON.parse(localStorage.getItem(K))||[]}catch{}
 const mark=()=>document.querySelectorAll('.plan input').forEach(c=>{const a=document.querySelector(`.nav a[href="#${c.id.slice(2)}"]`);a.classList.toggle('done',c.checked)});
 document.querySelectorAll('.plan input').forEach(c=>{c.checked=done.includes(c.id);c.onchange=()=>{try{localStorage.setItem(K,JSON.stringify([...document.querySelectorAll('.plan input:checked')].map(x=>x.id)))}catch{}mark()}});mark();

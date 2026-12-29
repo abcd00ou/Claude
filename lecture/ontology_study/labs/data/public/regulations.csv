@@ -1,0 +1,4 @@
+id,label,restrictsFamily,restrictsCountry,ruleEffect,source
+R_HBM_CN,대중국 HBM 수출 통제,HBM,중국,출하 전 수출통제 심사 필수,S_GK
+R_VEU,중국 내 한국 팹의 미국 장비 연 단위 허가,,중국,해당 팹의 장비 반입과 증설 일정에 영향,S_VEU
+R_BIS26,AI 칩 우회 수출과 임대 제한 강화,HBM,,신흥 클라우드의 자금과 서버 구매에 영향,S_EET_AI

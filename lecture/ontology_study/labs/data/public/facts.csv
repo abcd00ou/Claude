@@ -1,0 +1,27 @@
+id,label,aboutFamily,aboutCompany,metric,valueLow,valueHigh,unit,period,source
+MF01,3Q26 세계 DRAM 매출은 전분기보다 24.5% 늘어 약 1926억 달러,DRAM,,매출,192.6,192.6,십억 달러,3Q26,S_TF_DRAM3Q
+MF02,3Q26 삼성전자 DRAM 매출 점유율 37.8%,DRAM,Samsung_Electronics,점유율,37.8,37.8,%,3Q26,S_TF_DRAM3Q
+MF03,3Q26 SK하이닉스 DRAM 매출 점유율 28.7%,DRAM,SK_hynix,점유율,28.7,28.7,%,3Q26,S_TF_DRAM3Q
+MF04,3Q26 마이크론 DRAM 매출 점유율 20.6%,DRAM,Micron,점유율,20.6,20.6,%,3Q26,S_TF_DRAM3Q
+MF05,3Q26 NAND 상위 5개사 매출 약 862.5억 달러,NAND,,매출,86.25,86.25,십억 달러,3Q26,S_TF_NAND3Q
+MF06,4Q26 범용 DRAM 계약가 10~15% 상승 전망,DDR,,계약가 변동,10,15,%QoQ,4Q26,S_TF_4Q26
+MF07,4Q26 HBM 포함 DRAM 계약가 15~20% 상승 전망,DRAM,,계약가 변동,15,20,%QoQ,4Q26,S_TF_4Q26
+MF08,2027년 NAND는 소폭 공급 과잉으로 전환 전망,NAND,,수급,,,방향,2027,S_TF_2027
+MF09,2027년 DRAM 공급 부족은 완화 전망,DRAM,,수급,,,방향,2027,S_TF_2027
+MF10,2027년 노트북과 스마트폰 출하 감소 전망,LPDDR,,수요,,,방향,2027,S_TF_2027
+MF11,2027년 AI 서버 출하 성장률 전망을 36%에서 약 30%로 하향,HBM,,수요,30,30,%YoY,2027,S_EET_AI
+MF12,CSP 설비투자 중 메모리 비중 2026년 47%에서 2027년 68% 전망,Memory,,비중,68,68,%,2027,S_TF_CAPEX
+MF13,HBM 점유율 3Q26 SK하이닉스 44%,HBM,SK_hynix,점유율,44,44,%,3Q26,S_HBM_Q3
+MF14,HBM 점유율 3Q26 삼성전자 35%,HBM,Samsung_Electronics,점유율,35,35,%,3Q26,S_HBM_Q3
+MF15,HBM 점유율 3Q26 마이크론 21%,HBM,Micron,점유율,21,21,%,3Q26,S_HBM_Q3
+MF16,1Q26 기준 SK하이닉스 HBM 점유율 56.4% (IDC),HBM,SK_hynix,점유율,56.4,56.4,%,1Q26,S_HYF1
+MF17,삼성전자 DRAM 월 생산능력 65만~70만 장 추정,DRAM,Samsung_Electronics,생산능력,650,700,천 장/월,2025,S_TF_SSCAP
+MF18,SK하이닉스 DRAM 월 생산능력 약 55만 장 추정,DRAM,SK_hynix,생산능력,550,550,천 장/월,2026,S_TF_HYCAP
+MF19,DDR5 16Gb 현물 평균가 10월 말 61.50달러에서 12월 23일 50.17달러로 하락 보도,DDR5,,현물가,50.17,61.5,달러,4Q26,S_SPOT
+MF20,마이크론 전략고객계약은 인수 의무와 가격 상하한 구조가 중심,Memory,Micron,계약 구조,,,설명,FY2026,S_MU10K
+MF21,SK하이닉스는 주요 고객과 장기공급계약을 맺었으나 조건은 영업비밀로 비공개,Memory,SK_hynix,계약 구조,,,설명,2026,S_HY6K
+MF22,삼성전자 1H26 5대 고객은 알파벳 아마존 애플 홍콩테크트로닉스 수프림일렉트로닉스. 합계 매출의 약 25%. 홍콩테크트로닉스가 어떤 회사인지는 보도가 엇갈림,Memory,Samsung_Electronics,고객 집중도,25,25,%,1H26,S_SS1H_TF
+MF23,일본 감광액 3사가 10월부터 가격 15% 인상. JSR 납기 3~4개월 보도,Memory,,소재 가격,15,15,%,4Q26,S_PRPRICE
+MF24,한미반도체 TC 본더 점유율 71.2% 발표,HBM,Hanmi_Semiconductor,점유율,71.2,71.2,%,2025,S_HANMI
+MF25,4대 빅테크 2026년 설비투자 합계 약 7300억 달러,Memory,,설비투자,720,740,십억 달러,2026,S_CAPEX
+MF26,DRAM 전공정은 200~300단계에 30~60일이라는 논문 가정,DRAM,,제조 기간,30,60,일,2026,S_CYCLE

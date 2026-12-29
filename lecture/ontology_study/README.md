@@ -1,6 +1,12 @@
-# 온톨로지 2주 강의안
+# 온톨로지 2주 강의안: 메모리 영업과 마케팅 예제
 
 - `index.html`: 완성된 강의안
 - `content/`: 강의안 원문(Markdown)
-- `labs/`: 실습 코드 7개와 가상 공급망 온톨로지. `pip install -r labs/requirements.txt` 후 실행
+- `labs/data/public/`: 공개 층. 실제 기업, 팹, 제품, 시장 사실과 출처(등급 A~D)
+- `labs/data/sim/`: 가상 층. 가온메모리의 거래처, 계약, 수요예측, 재고, 견적, 출장. `gen_sim.py`가 만든 지어낸 값
+- `labs/schema/`: 클래스와 관계 정의. `build_graph.py`가 CSV를 RDF로 바꾼다
+- `labs/questions.rq`: 업무 질문 32개. `python ask.py`로 실행, `python verify.py`로 검산
+- `labs/lab01`~`lab10`: 실습. `pip install -r labs/requirements.txt` 후 실행
 - `build.py`: 실습을 실제로 실행해 결과를 넣고 `index.html`을 만든다 (`pip install markdown` 필요)
+
+실제 기업에 가상 거래를 붙이지 않는다. 이 규칙은 `labs/shapes.ttl`이 검사한다.

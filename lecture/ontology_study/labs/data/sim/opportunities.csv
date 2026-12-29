@@ -1,0 +1,11 @@
+id,label,fromAccount,forSku,opportunityStage,targetQuarter,expectedK,winProbability,competitor,managedBy,nextAction,dueDate
+OP_01,가속기 업체 H 차세대 HBM4 16단,A_AI1,SK_H4_48,고객 인증,Q_3Q27,180,55,SK_hynix;Samsung_Electronics,E02,신뢰성 시험 중간 결과 공유,2027-01-22
+OP_02,가속기 업체 I HBM4 증량,A_AI2,SK_H4_36,조건 협상,Q_2Q27,60,65,Samsung_Electronics;Micron,E02,2분기 증량 가능 물량 회신,2027-01-15
+OP_03,하이퍼스케일러 B CXL 시범 도입,A_CSP2,SK_CXL_256,샘플 평가,Q_4Q27,20,35,SK_hynix,E01,평가 서버 구성 확정,2027-02-05
+OP_04,스마트폰 업체 T LPDDR6 신모델,A_MB2,SK_LP6_16,고객 인증,Q_2Q27,1400,45,SK_hynix;CXMT,E05,발열 측정 자료 제출,2027-01-19
+OP_05,스마트폰 업체 U LPDDR6 신모델,A_MB3,SK_LP6_16,설계 반영,Q_3Q27,1700,60,Samsung_Electronics,E05,수량 확정 회의,2027-02-12
+OP_06,완성차 업체 W 차세대 통합 제어기,A_AU1,SK_AU_8,설계 반영,Q_4Q27,700,50,Micron,E06,10년 공급 보증서 초안 검토,2027-02-26
+OP_07,스토리지 업체 P QLC 대용량 확대,A_ST1,SK_ESQ_122,조건 협상,Q_2Q27,6,50,Solidigm;Kioxia,E03,할인 승인 결과 회신,2027-01-08
+OP_08,NPU 업체 K HBM3E 첫 양산,A_AI4,SK_H3E_36,조건 협상,Q_1Q27,25,70,SK_hynix,E02,물량 배정 확정,2027-01-12
+OP_09,하이퍼스케일러 A RDIMM 장기계약 갱신,A_CSP1,SK_RD_64,조건 협상,Q_2Q27,600,75,Micron,E01,상하한 가격안 제시,2027-01-13
+OP_10,맞춤형 칩 업체 J HBM4 전환,A_AI3,SK_H4_36,제안,Q_3Q27,120,40,SK_hynix,E02,HBM3E 계약 만료 전 전환 계획 제안,2027-01-29

@@ -1,0 +1,15 @@
+id,label
+E_FURNACE,확산로
+E_SCANNER,DUV 노광기
+E_EUV,EUV 노광기
+E_TRACK,도포 현상기
+E_ETCH,식각 장비
+E_DEPO,증착 장비
+E_CMP,CMP 장비
+E_TESTER,메모리 테스터
+E_GRIND,그라인더
+E_BONDER,적층 본더
+E_MOLD,몰딩 장비
+E_DICER,절단 장비
+E_HANDLER,테스트 핸들러
+E_SMT,표면 실장 장비

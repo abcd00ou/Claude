@@ -1,0 +1,28 @@
+id,label,inSegment,country,tier,managedBy
+A_CSP1,하이퍼스케일러 A,SEG_CSP,미국,전략,E01
+A_CSP2,하이퍼스케일러 B,SEG_CSP,미국,전략,E01
+A_CSP3,하이퍼스케일러 C,SEG_CSP,미국,전략,E01
+A_CSP4,아시아 클라우드 D,SEG_CSP,한국,일반,E01
+A_CSP5,중국 클라우드 E,SEG_CSP,중국,주요,E01
+A_NEO1,AI 클라우드 F,SEG_NEO,미국,주요,E01
+A_NEO2,AI 클라우드 G,SEG_NEO,네덜란드,일반,E01
+A_AI1,가속기 업체 H,SEG_AICHIP,미국,전략,E02
+A_AI2,가속기 업체 I,SEG_AICHIP,미국,전략,E02
+A_AI3,맞춤형 칩 업체 J,SEG_AICHIP,미국,주요,E02
+A_AI4,NPU 업체 K,SEG_AICHIP,한국,일반,E02
+A_AI5,중국 AI 칩 업체 L,SEG_AICHIP,중국,일반,E02
+A_SV1,서버 제조사 M,SEG_SERVER,미국,전략,E03
+A_SV2,서버 제조사 N,SEG_SERVER,미국,주요,E03
+A_SV3,서버 ODM O,SEG_SERVER,대만,주요,E03
+A_ST1,스토리지 업체 P,SEG_STORAGE,미국,주요,E03
+A_PC1,PC 제조사 Q,SEG_PC,미국,주요,E04
+A_PC2,PC 제조사 R,SEG_PC,대만,일반,E04
+A_MB1,스마트폰 업체 S,SEG_MOBILE,미국,전략,E05
+A_MB2,스마트폰 업체 T,SEG_MOBILE,중국,주요,E05
+A_MB3,스마트폰 업체 U,SEG_MOBILE,한국,주요,E05
+A_CN1,게임기 업체 V,SEG_CONSUMER,일본,주요,E04
+A_AU1,완성차 업체 W,SEG_AUTO,독일,주요,E06
+A_AU2,차량 부품사 X,SEG_AUTO,한국,일반,E06
+A_NW1,네트워크 장비사 Y,SEG_NETWORK,미국,일반,E06
+A_CH1,모듈 업체 Z,SEG_CHANNEL,대만,일반,E04
+A_IN1,산업용 PC 업체 AA,SEG_INDUSTRIAL,대만,일반,E06

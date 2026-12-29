@@ -1,0 +1,16 @@
+id,label,supportsProcess,axPattern,needsClass,valueScore,readinessScore,riskLevel,humanGate
+AX01,시장 뉴스 일일 요약과 출처 등급 표시,WP01,검색과 요약,MarketFact;Source,3,5,낮음,발송 전 담당자 확인
+AX02,수요예측 이상치 탐지와 질문 작성,WP02,통계와 생성,Forecast;MarketFact,4,4,중간,보정값은 담당자가 확정
+AX03,소재 차질의 고객 영향 분석,WP03,그래프 질의,MaterialStock;Material;SKU;Contract,5,4,중간,고객 통보는 팀장 승인
+AX04,공급 배분 초안 작성,WP05,규칙과 최적화,Forecast;SupplyPlan;Contract,5,3,높음,배분은 S&OP 회의에서 확정
+AX05,견적 할인 승인 경로 자동 안내,WP06,규칙 검증,Quote;ApprovalRule,3,5,낮음,승인은 권한자가 수행
+AX06,계약 만료와 통보 기한 알림,WP07,규칙 검증,Contract,4,5,낮음,갱신 여부는 담당자 결정
+AX07,계약서 조항 추출과 위험 표시,WP07,문서 추출,Contract,4,2,높음,법무 검토 필수
+AX08,출장 전 고객 브리프 자동 작성,WP12,그래프 질의와 생성,Trip;Opportunity;Claim;Contract,4,4,중간,출장자가 사실 확인
+AX09,면담 기록에서 후속 조치 추출,WP12,문서 추출,Trip;Opportunity,3,3,중간,담당자가 등록 확정
+AX10,고객 이슈 유사 사례 검색,WP11,검색,Claim;SKU,4,3,중간,원인 판단은 기술팀
+AX11,장기 재고 처분 후보 추천,WP09,규칙과 통계,Inventory;Forecast;Account,4,4,중간,가격은 승인 규칙 적용
+AX12,경쟁 제품 비교표 갱신,WP13,검색과 추출,VendorProduct;Source,3,4,낮음,게시 전 기획 확인
+AX13,수출통제 사전 점검,WP15,규칙 검증,Regulation;Account;Contract,5,4,높음,최종 판정은 전문 담당자
+AX14,월간 실적 보고 초안,WP16,질의와 생성,Contract;Forecast;Inventory,3,4,낮음,수치는 질의 결과만 사용
+AX15,전시회 상담 준비 자료 생성,WP14,생성,Event;Account;SKU,2,4,낮음,대외 공개 전 검토

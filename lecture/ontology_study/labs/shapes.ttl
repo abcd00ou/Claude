@@ -1,12 +1,38 @@
-@prefix ex:  <http://example.org/scm#> .
-@prefix sh:  <http://www.w3.org/ns/shacl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mb:   <http://example.org/membiz#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-ex:MaterialShape a sh:NodeShape ;
-  sh:targetClass ex:Material ;
-  sh:property [ sh:path ex:leadTimeDays ;
-    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
-    sh:minInclusive 1 ; sh:maxInclusive 365 ;
-    sh:message "소재에는 1~365일 사이의 납기가 정확히 하나 있어야 합니다" ] ;
-  sh:property [ sh:path [ sh:inversePath ex:supplies ] ; sh:minCount 1 ;
-    sh:message "소재에는 공급사가 최소 한 곳 있어야 합니다" ] .
+mb: sh:declare [ sh:prefix "mb" ; sh:namespace "http://example.org/membiz#"^^xsd:anyURI ] .
+
+# 1. 계약의 기본 항목
+mb:ContractShape a sh:NodeShape ; sh:targetClass mb:Contract ;
+  sh:property [ sh:path mb:buyer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mb:Account ;
+    sh:message "계약의 구매자는 가상 거래처 한 곳이어야 합니다. 실제 기업에는 가상 거래를 붙이지 않습니다" ] ;
+  sh:property [ sh:path mb:quarterlyMinK ; sh:minCount 1 ; sh:minExclusive 0 ;
+    sh:message "계약에는 0보다 큰 분기 최소물량이 있어야 합니다" ] .
+
+# 2. 장기계약만의 규칙
+mb:LTAShape a sh:NodeShape ; sh:targetClass mb:LongTermAgreement ;
+  sh:property [ sh:path mb:noticeDate ; sh:minCount 1 ; sh:message "장기계약에는 갱신 통보 기한이 있어야 합니다" ] ;
+  sh:property [ sh:path mb:floorPrice ; sh:lessThan mb:ceilingPrice ; sh:message "하한가는 상한가보다 낮아야 합니다" ] .
+
+# 3. 견적 할인율은 승인 규칙의 최대치를 넘을 수 없다
+mb:DiscountShape a sh:NodeShape ; sh:targetClass mb:Quote ;
+  sh:sparql [ sh:message "할인율이 승인 규칙의 최대치를 넘었습니다" ; sh:prefixes mb: ;
+    sh:select """SELECT $this WHERE { $this mb:quotedPrice ?p ; mb:forSku/mb:listPrice ?l .
+      { SELECT (MAX(?m) AS ?max) WHERE { ?r a mb:ApprovalRule ; mb:maxDiscountPct ?m } }
+      FILTER(100 * (1 - ?p / ?l) > ?max) }""" ] .
+
+# 4. 같은 고객, 같은 품목의 계약 하한가보다 낮은 견적은 낼 수 없다
+mb:FloorShape a sh:NodeShape ; sh:targetClass mb:Quote ;
+  sh:sparql [ sh:message "같은 고객과 맺은 계약의 하한가보다 낮은 견적입니다" ; sh:prefixes mb: ;
+    sh:select """SELECT $this WHERE { $this mb:quotedPrice ?p ; mb:fromAccount ?a ; mb:forSku ?s .
+      ?c mb:buyer ?a ; mb:forSku ?s ; mb:floorPrice ?f . FILTER(?p < ?f) }""" ] .
+
+# 5. 규제 대상 국가와 제품군이면 수출통제 심사가 끝나 있어야 한다
+mb:ExportShape a sh:NodeShape ; sh:targetClass mb:Quote, mb:Contract ;
+  sh:sparql [ sh:message "수출통제 심사가 끝나지 않은 거래입니다" ; sh:prefixes mb: ;
+    sh:select """SELECT $this WHERE { $this (mb:buyer|mb:fromAccount)/mb:country ?n ; mb:forSku/mb:ofFamily/mb:subFamilyOf* ?f .
+      ?r a mb:Regulation ; mb:restrictsCountry ?n ; mb:restrictsFamily ?f .
+      FILTER NOT EXISTS { $this mb:exportReview "완료" } }""" ] .

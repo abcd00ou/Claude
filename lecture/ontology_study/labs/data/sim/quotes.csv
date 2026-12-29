@@ -1,0 +1,7 @@
+id,label,fromAccount,forSku,quotedPrice,quantityK,quoteDate,quoteStatus,managedBy
+QT_01,하이퍼스케일러 A RDIMM 64GB 갱신 견적,A_CSP1,SK_RD_64,306,520,2026-12-21,협의 중,E01
+QT_02,PC 제조사 Q cSSD 물량 할인 견적,A_PC1,SK_CS_1,77.4,900,2026-12-22,승인 대기,E04
+QT_03,스마트폰 업체 T UFS 견적,A_MB2,SK_UFS_512,46.1,1600,2026-12-18,협의 중,E05
+QT_04,스토리지 업체 P QLC 견적,A_ST1,SK_ESQ_122,10450,4,2026-12-23,승인 대기,E03
+QT_05,모듈 업체 Z cSSD 재고 처분 견적,A_CH1,SK_CS_1,72.3,1500,2026-12-24,승인 대기,E04
+QT_06,서버 ODM O RDIMM 128GB 견적,A_SV3,SK_RD_128,700,45,2026-12-15,수락,E03

@@ -1,0 +1,11 @@
+id,label,developedBy,usesFamily,memoryPerUnitGB,platformNote,source
+PF_RUBIN,NVIDIA Rubin GPU,NVIDIA,HBM4,288,HBM4 12단 8개,S_ACC
+PF_MI455,AMD Instinct MI455X,AMD,HBM4,432,HBM4 12개,S_ACC
+PF_TPU7,Google TPU v7 Ironwood,Google,HBM3E,192,,S_ACC
+PF_TPU8T,Google TPU 8t,Google,HBM3E,216,학습용. 출처 간 차이 있음,S_ACC
+PF_TPU8I,Google TPU 8i,Google,HBM3E,288,추론용. 출처 간 차이 있음,S_ACC
+PF_TRN3,AWS Trainium3,Amazon,HBM3E,144,,S_ACC
+PF_MAIA200,Microsoft Maia 200,Microsoft,HBM3E,216,,S_ACC
+PF_MAIA300,Microsoft Maia 300,Microsoft,HBM4,288,2026년 10월 발표. 출하 시점 미공개,S_ACC
+PF_MTIA400,Meta MTIA 400,Meta,HBM,288,세대 표기는 확인 필요,S_ACC
+PF_VERA,NVIDIA Vera CPU 플랫폼,NVIDIA,SOCAMM2,,모듈 단위 192GB,S_HY_SOC

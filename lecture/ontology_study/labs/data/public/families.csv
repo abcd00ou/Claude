@@ -1,0 +1,28 @@
+id,label,subFamilyOf,requiresProcess,familyNote
+Memory,메모리,,,
+DRAM,DRAM,Memory,,휘발성. 작업 중인 데이터를 담는다
+NAND,NAND,Memory,,비휘발성. 전원이 꺼져도 남는다
+HBM,HBM,DRAM,P_TSV;P_THIN;P_STACK;P_MOLD;P_KGSD,DRAM 다이를 수직으로 쌓은 고대역폭 메모리
+HBM3E,HBM3E,HBM,,5세대 확장. 1024비트 인터페이스
+HBM4,HBM4,HBM,P_BASE,2048비트 인터페이스. 베이스 다이에 로직 공정 사용
+HBM4E,HBM4E,HBM,P_BASE,고객 맞춤형 베이스 다이가 본격화되는 세대
+DDR,범용 DDR,DRAM,P_PKG;P_TEST,
+DDR4,DDR4,DDR,,구세대. 산업용과 네트워크 수요가 남아 있다
+DDR5,DDR5,DDR,,서버와 PC의 주력
+RDIMM,서버용 RDIMM,DDR5,P_MODULE,RCD와 전원 칩을 얹은 서버 표준 모듈
+MRDIMM,서버용 MRDIMM,DDR5,P_MODULE,두 랭크를 동시에 써서 대역폭을 높인 모듈
+CXLMEM,CXL 메모리 모듈,DDR5,P_MODULE,CXL로 서버 메모리를 확장한다
+LPDDR,저전력 LPDDR,DRAM,P_PKG;P_TEST,
+LPDDR5X,LPDDR5X,LPDDR,,스마트폰 주력. 서버로도 확산
+SOCAMM2,SOCAMM2,LPDDR5X,P_MODULE,LPDDR을 교체형 모듈로 만든 AI 서버용 규격
+LPDDR6,LPDDR6,LPDDR,,차세대 모바일 규격
+GDDR,그래픽 GDDR,DRAM,P_PKG;P_TEST,
+GDDR7,GDDR7,GDDR,,그래픽카드와 추론용 가속기
+SSD,SSD,NAND,P_PKG;P_TEST;P_MODULE,
+ESSD,기업용 SSD,SSD,,데이터센터용
+ESSD_TLC,기업용 SSD (TLC),ESSD,,성능형
+ESSD_QLC,기업용 SSD (QLC 대용량),ESSD,,용량형. AI 데이터 저장
+CSSD,PC용 SSD,SSD,,
+MSTORAGE,모바일 저장장치,NAND,P_PKG;P_TEST,
+UFS,UFS,MSTORAGE,,스마트폰 저장장치
+EMMC,eMMC,MSTORAGE,,보급형과 산업용

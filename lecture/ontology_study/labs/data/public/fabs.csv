@@ -1,0 +1,31 @@
+id,label,operatedBy,city,country,produces,capacityKwpm,capacityBasis,fabStatus,fabNote,source
+F_SS_HS,화성캠퍼스,Samsung_Electronics,화성,한국,DRAM;NAND,,,가동,NAND 설비를 줄이고 DRAM으로 전환하는 흐름 보도,S_GK
+F_SS_P1,평택 P1,Samsung_Electronics,평택,한국,DRAM;NAND,,,가동,DRAM 비중 확대 보도,S_GK
+F_SS_P2,평택 P2,Samsung_Electronics,평택,한국,DRAM,,,가동,1b에서 1c로 전환 보도,S_GK
+F_SS_P3,평택 P3,Samsung_Electronics,평택,한국,DRAM;NAND,,,가동,,S_GK
+F_SS_P4,평택 P4,Samsung_Electronics,평택,한국,DRAM,65,2026년 4분기 증권사 추정. 2027년 4분기 150,증설,1c DRAM 중심,S_3SREF
+F_SS_P5,평택 P5,Samsung_Electronics,평택,한국,DRAM;NAND,,,건설,가동 시점은 2028~2029년으로 보도가 엇갈림,S_TF_ONYANG
+F_SS_XA,시안,Samsung_Electronics,시안,중국,NAND,,,가동,미국 장비 반입은 연 단위 허가,S_VEU
+F_SS_OY,온양 패키징과 HBM 팹,Samsung_Electronics,아산,한국,HBM,,,증설,6조원 규모 신규 HBM 팹 착공 보도,S_TF_ONYANG
+F_HY_M14,이천 M14,SK_hynix,이천,한국,DRAM,,,가동,,S_GK
+F_HY_M16,이천 M16,SK_hynix,이천,한국,DRAM,,,가동,,S_GK
+F_HY_M15,청주 M15,SK_hynix,청주,한국,NAND,,,가동,,S_GK
+F_HY_M15X,청주 M15X,SK_hynix,청주,한국,DRAM,40,초기 용량 보도. 2027년 약 80,증설,HBM용 DRAM 중심,S_TF_HYCAP
+F_HY_M17,청주 M17,SK_hynix,청주,한국,NAND,,,계획,2027년 착공과 2029년 상반기 가동 계획 보도,S_TF_NANDCAPEX
+F_HY_YI,용인 클러스터,SK_hynix,용인,한국,DRAM,,,건설,,S_TF_HYCAP
+F_HY_WX,우시,SK_hynix,우시,중국,DRAM,,,가동,미국 장비 반입은 연 단위 허가,S_VEU
+F_HY_DL,다롄,SK_hynix,다롄,중국,NAND,,,가동,구 인텔 NAND 팹,S_VEU
+F_HY_IN,인디애나 웨스트라피엣,SK_hynix,웨스트라피엣,미국,HBM,,,건설,첨단 패키징 거점,S_GK
+F_MU_ID1,보이시 ID1,Micron,보이시,미국,DRAM,,,건설,2027년 중반 첫 웨이퍼 산출 예정,S_MU10K
+F_MU_ID2,보이시 ID2,Micron,보이시,미국,DRAM,,,건설,2028년 말 클린룸 준비 예정,S_MU10K
+F_MU_NY,뉴욕 클레이,Micron,클레이,미국,DRAM,,,건설,2030년 첫 웨이퍼 산출 예상,S_MU10K
+F_MU_VA,버지니아 매너서스,Micron,매너서스,미국,DDR4,,,증설,2026년 1알파 DDR4 투입 시작,S_MU10K
+F_MU_TL,대만 퉁뤄,Micron,퉁뤄,대만,DRAM,,,전환,2026년 3월 인수. 2027년 중반부터 의미 있는 출하 예상,S_MU10K
+F_MU_HI,히로시마,Micron,히가시히로시마,일본,DRAM,,,증설,증설분 첫 산출은 2028년 말 예상,S_MU10K
+F_MU_TC,대만 타이중,Micron,타이중,대만,DRAM;HBM,,,가동,,S_GK
+F_MU_SG,싱가포르,Micron,싱가포르,싱가포르,NAND,,,증설,신규 팹은 2028년 양산 목표 보도,S_GK
+F_KX_YK,욧카이치,Kioxia,욧카이치,일본,NAND,,,가동,SanDisk와 공동 운영,S_GK
+F_KX_KT,기타카미,Kioxia,기타카미,일본,NAND,,,증설,SanDisk와 공동 운영,S_GK
+F_CX_HF,허페이,CXMT,허페이,중국,DRAM,300,회사 전체 추정치. 출처에 따라 300~350,증설,DDR5와 LPDDR5X 중심,S_CXMT
+F_YM_WH,우한,YMTC,우한,중국,NAND,,,증설,,S_GK
+F_NY_TS,타이산,Nanya,신베이,대만,DDR4;DDR5,,,가동,,S_GK

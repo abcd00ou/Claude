@@ -1,0 +1,192 @@
+### Q01 | 제품과 기술 | 시중 HBM4 제품을 비교하면?
+# 고객이 "경쟁사는요?"라고 물을 때 쓰는 표. 빈칸은 공개 수치를 확인하지 못했다는 뜻이다.
+SELECT ?제품 ?제조사 ?용량GB ?핀속도Gbps ?대역폭GBs ?상태 ?출처등급 WHERE {
+  ?p a mb:VendorProduct ; mb:ofFamily mb:HBM4 ; rdfs:label ?제품 ; mb:madeBy/rdfs:label ?제조사 ; mb:productStatus ?상태 ; mb:source/mb:grade ?출처등급 .
+  OPTIONAL { ?p mb:capacityGB ?용량GB } OPTIONAL { ?p mb:pinSpeedGbps ?핀속도Gbps } OPTIONAL { ?p mb:bandwidthGBs ?대역폭GBs }
+} ORDER BY ?제품
+### Q02 | 제품과 기술 | AI 가속기는 대당 메모리를 얼마나 쓰고, 우리 어떤 품목이 대응하나?
+# 플랫폼의 탑재량은 HBM 수요를 계산하는 출발점이다. 출하 대수를 곱하면 용량 수요가 나온다.
+SELECT ?플랫폼 ?개발사 ?제품군 ?대당GB (GROUP_CONCAT(DISTINCT COALESCE(?s, "없음"); separator=", ") AS ?대응품목) WHERE {
+  ?p a mb:Platform ; rdfs:label ?플랫폼 ; mb:developedBy/rdfs:label ?개발사 ; mb:usesFamily ?f ; mb:memoryPerUnitGB ?대당GB . ?f rdfs:label ?제품군 .
+  OPTIONAL { ?k a mb:SKU ; mb:ofFamily ?f ; rdfs:label ?s }
+} GROUP BY ?플랫폼 ?개발사 ?제품군 ?대당GB ORDER BY DESC(?대당GB) ?플랫폼
+### Q03 | 제품과 기술 | HBM4는 어떤 후공정을 더 거치고 무엇을 쓰나?
+# HBM 납기가 긴 이유를 설명하는 질문. 상위 제품군의 공정을 물려받는 부분은 subFamilyOf*가 처리한다.
+SELECT ?순서 ?공정 ?설명 (GROUP_CONCAT(DISTINCT COALESCE(?m, "해당 없음"); separator=", ") AS ?소재) WHERE {
+  mb:HBM4 mb:subFamilyOf*/mb:requiresProcess ?p . ?p rdfs:label ?공정 ; mb:stepOrder ?순서 ; mb:processNote ?설명 .
+  OPTIONAL { ?p mb:usesMaterial/rdfs:label ?m }
+} GROUP BY ?순서 ?공정 ?설명 ORDER BY ?순서
+### Q04 | 생산과 공급 | 안전재고에 못 미치는 자재는?
+# 구매팀 화면을 기다리지 않고 영업이 먼저 납기 위험을 아는 방법이다.
+SELECT ?자재 ?보유일 ?안전일 ?다음입고 ?공급처 WHERE {
+  ?s a mb:MaterialStock ; mb:ofMaterial/rdfs:label ?자재 ; mb:onHandDays ?보유일 ; mb:safetyDays ?안전일 ; mb:nextArrival ?다음입고 ; mb:supplierCode ?공급처 .
+  FILTER(?보유일 < ?안전일)
+} ORDER BY ?보유일
+### Q05 | 생산과 공급 | EUV 감광액이 끊기면 어느 품목의 어떤 고객 계약이 흔들리나?
+# 소재에서 공정, 공정 세대, 품목, 계약, 고객까지 다섯 번 건너간다. 장기계약만 센다. 이 과정의 대표 질문이다.
+SELECT ?품목 (COUNT(DISTINCT ?c) AS ?계약수) (GROUP_CONCAT(DISTINCT ?a; separator=", ") AS ?고객) (SUM(?q) AS ?분기최소물량K) WHERE {
+  ?s a mb:SKU ; rdfs:label ?품목 ; mb:madeOn/mb:requiresProcess/mb:usesMaterial mb:M_EUVPR .
+  ?c mb:forSku ?s ; mb:buyer/rdfs:label ?a ; mb:quarterlyMinK ?q ; a mb:LongTermAgreement .
+} GROUP BY ?품목 ORDER BY DESC(?계약수) ?품목
+### Q06 | 생산과 공급 | 공급사가 적은 소재는 무엇이고 어느 나라에 몰려 있나?
+# 실제 공급사 목록 기준. 목록에 없는 회사가 있을 수 있으므로 '최소 후보 수'로 읽는다.
+SELECT ?소재 (COUNT(DISTINCT ?c) AS ?후보수) (GROUP_CONCAT(DISTINCT ?n; separator=", ") AS ?국가) (GROUP_CONCAT(DISTINCT ?l; separator=", ") AS ?기업) WHERE {
+  ?c mb:offersMaterial ?m ; mb:country ?n ; rdfs:label ?l . ?m rdfs:label ?소재 .
+} GROUP BY ?소재 HAVING(COUNT(DISTINCT ?c) <= 3) ORDER BY ?후보수 ?소재
+### Q07 | 생산과 공급 | HBM 공급은 분기마다 얼마나 늘어나나?
+# 월 투입량이 아니라 수율과 적층 수를 반영한 완제품 수량이다.
+SELECT ?품목 ?분기 ?월투입천장 ?공급K WHERE {
+  ?p a mb:SupplyPlan ; mb:forSku ?s ; mb:inQuarter/rdfs:label ?분기 ; mb:waferKwpm ?월투입천장 ; mb:supplyK ?공급K .
+  ?s rdfs:label ?품목 ; mb:ofFamily/mb:subFamilyOf* mb:HBM .
+} ORDER BY ?품목 ?분기
+### Q08 | 생산과 공급 | 경쟁사가 늘리고 있는 팹은 어디인가?
+# 2027년 이후 공급을 가늠하는 지도. 신뢰 등급 D는 일반 지식이므로 인용 전에 확인한다.
+SELECT ?운영사 ?팹 ?국가 ?상태 ?내용 ?등급 WHERE {
+  ?f a mb:PublicFab ; mb:operatedBy/rdfs:label ?운영사 ; rdfs:label ?팹 ; mb:country ?국가 ; mb:fabStatus ?상태 ; mb:source/mb:grade ?등급 .
+  OPTIONAL { ?f mb:fabNote ?내용 } FILTER(?상태 IN ("증설", "건설", "계획", "전환"))
+} ORDER BY ?운영사 ?팹
+### Q09 | 수요와 배분 | 1분기에 모자라는 품목은?
+# 판단 수요에서 공급을 뺀 값이다. 재고는 넣지 않았고 실습 8에서 재고와 계약을 함께 다룬다.
+SELECT ?품목 ?수요K ?공급K (ROUND(?수요K - ?공급K) AS ?부족K) (ROUND(1000 * ?공급K / ?수요K) / 10 AS ?충족률) WHERE {
+  { SELECT ?s (SUM(?j) AS ?수요K) WHERE { ?f a mb:Forecast ; mb:inQuarter mb:Q_1Q27 ; mb:forSku ?s ; mb:judgedK ?j } GROUP BY ?s }
+  ?p a mb:SupplyPlan ; mb:inQuarter mb:Q_1Q27 ; mb:forSku ?s ; mb:supplyK ?공급K . ?s rdfs:label ?품목 .
+  FILTER(?수요K > ?공급K * 1.005)
+} ORDER BY ?충족률 ?품목
+### Q10 | 수요와 배분 | 연말에 남아도는 품목은?
+# 1분기에 부족한 품목이 4분기에는 남을 수 있다. 장기계약 협상 시점을 정할 때 본다.
+SELECT ?품목 ?수요K ?공급K (ROUND(?공급K - ?수요K) AS ?초과K) (ROUND(1000 * ?공급K / ?수요K) / 10 AS ?공급비율) WHERE {
+  { SELECT ?s (SUM(?j) AS ?수요K) WHERE { ?f a mb:Forecast ; mb:inQuarter mb:Q_4Q27 ; mb:forSku ?s ; mb:judgedK ?j } GROUP BY ?s }
+  ?p a mb:SupplyPlan ; mb:inQuarter mb:Q_4Q27 ; mb:forSku ?s ; mb:supplyK ?공급K . ?s rdfs:label ?품목 .
+  FILTER(?공급K > ?수요K * 1.005)
+} ORDER BY DESC(?공급비율) ?품목
+### Q11 | 수요와 배분 | 요청 물량을 가장 부풀린 거래처는?
+# 품귀 때는 여러 공급사에 겹쳐 주문하는 일이 생긴다. 숫자를 깎기 전에 이유를 물을 상대를 고른다.
+SELECT ?거래처 ?세그먼트 (ROUND(1000 * SUM(?r) / SUM(?j) - 1000) / 10 AS ?부풀림율) WHERE {
+  ?f a mb:Forecast ; mb:inQuarter mb:Q_1Q27 ; mb:fromAccount ?a ; mb:requestedK ?r ; mb:judgedK ?j . ?a rdfs:label ?거래처 ; mb:inSegment/rdfs:label ?세그먼트 .
+} GROUP BY ?거래처 ?세그먼트 ORDER BY DESC(?부풀림율) ?거래처 LIMIT 8
+### Q12 | 수요와 배분 | 계약 최소물량이 판단 수요에 가장 가까운 고객은?
+# 비율이 100을 넘으면 고객이 필요보다 많이 사야 한다. 수요가 조금만 식어도 인수 의무가 갈등이 될 곳을 4분기 기준으로 미리 찾는다.
+SELECT ?거래처 ?품목 ?최소물량K ?수요4QK (ROUND(1000 * ?최소물량K / ?수요4QK) / 10 AS ?약정비율) WHERE {
+  ?c a mb:LongTermAgreement ; mb:buyer ?a ; mb:forSku ?s ; mb:quarterlyMinK ?최소물량K .
+  ?f a mb:Forecast ; mb:fromAccount ?a ; mb:forSku ?s ; mb:inQuarter mb:Q_4Q27 ; mb:judgedK ?수요4QK . ?a rdfs:label ?거래처 . ?s rdfs:label ?품목 .
+} ORDER BY DESC(?약정비율) ?거래처 ?품목 LIMIT 8
+### Q13 | 재고 | 오래된 재고는 무엇이고 누구에게 제안할 수 있나?
+# 해당 제품군을 필요로 하는 세그먼트의 거래처를 찾는다. 지금 사는 고객만 보면 놓치는 후보다.
+SELECT ?품목 ?재고K ?경과일 (GROUP_CONCAT(DISTINCT ?a; separator=", ") AS ?제안후보) WHERE {
+  ?i a mb:Inventory ; mb:stockStage "완제품" ; mb:forSku ?s ; mb:quantityK ?재고K ; mb:ageDays ?경과일 . FILTER(?경과일 > 40)
+  ?s rdfs:label ?품목 ; mb:ofFamily ?f . ?x a mb:Account ; rdfs:label ?a ; mb:inSegment/mb:demandsFamily ?f .
+} GROUP BY ?품목 ?재고K ?경과일 ORDER BY DESC(?경과일)
+### Q14 | 재고 | 완제품 재고가 일주일도 안 남은 품목은?
+# 분기 공급량을 13으로 나눠 주간 공급으로 바꾼 뒤 재고를 나눈다.
+SELECT ?품목 ?재고K (ROUND(10 * ?재고K / (?k / 13)) / 10 AS ?재고주수) WHERE {
+  ?i a mb:Inventory ; mb:stockStage "완제품" ; mb:forSku ?s ; mb:quantityK ?재고K . ?s rdfs:label ?품목 .
+  ?p a mb:SupplyPlan ; mb:forSku ?s ; mb:inQuarter mb:Q_1Q27 ; mb:supplyK ?k . FILTER(?재고K / (?k / 13) < 1)
+} ORDER BY ?재고주수 ?품목
+### Q15 | 계약과 가격 | 상반기에 갱신 통보 기한이 오는 장기계약은?
+# 통보 기한은 만료일보다 90일 빠르다. 만료일만 보면 협상 시작을 놓친다.
+SELECT ?계약 ?통보기한 ?만료일 ?최소물량K ?담당자 WHERE {
+  ?c a mb:LongTermAgreement ; rdfs:label ?계약 ; mb:noticeDate ?통보기한 ; mb:endDate ?만료일 ; mb:quarterlyMinK ?최소물량K ; mb:buyer/mb:managedBy/rdfs:label ?담당자 .
+  FILTER(?통보기한 <= "2027-06-30"^^xsd:date)
+} ORDER BY ?통보기한 ?계약
+### Q16 | 계약과 가격 | 지금 견적은 누구의 승인이 필요한가?
+# 할인율을 계산해 조건에 맞는 가장 낮은 승인권자를 찾는다. 12%를 넘으면 어떤 규칙도 맞지 않으므로 "규칙 없음"이 나온다.
+SELECT ?견적 ?할인율 (COALESCE(?w, "규칙 없음: 제출 불가") AS ?승인권자) WHERE {
+  ?q a mb:Quote ; rdfs:label ?견적 ; mb:quotedPrice ?p ; mb:forSku/mb:listPrice ?l . BIND(ROUND(1000 * (1 - ?p / ?l)) / 10 AS ?할인율)
+  OPTIONAL { ?r a mb:ApprovalRule ; mb:maxDiscountPct ?m ; mb:approver ?w . FILTER(?m >= ?할인율)
+    FILTER NOT EXISTS { ?r2 a mb:ApprovalRule ; mb:maxDiscountPct ?m2 . FILTER(?m2 >= ?할인율 && ?m2 < ?m) } }
+} ORDER BY DESC(?할인율) ?견적
+### Q17 | 계약과 가격 | 계약 하한가보다 낮은 견적이 나가고 있나?
+# 같은 고객, 같은 품목의 계약과 견적을 맞대 본다. 승인권자 확인과 별개로 필요한 점검이다.
+SELECT ?견적 ?제시단가 ?하한가 ?계약 WHERE {
+  ?q a mb:Quote ; rdfs:label ?견적 ; mb:fromAccount ?a ; mb:forSku ?s ; mb:quotedPrice ?제시단가 .
+  ?c mb:buyer ?a ; mb:forSku ?s ; mb:floorPrice ?하한가 ; rdfs:label ?계약 . FILTER(?제시단가 < ?하한가)
+}
+### Q18 | 계약과 가격 | 품목별로 공급의 몇 퍼센트가 장기계약에 묶여 있나?
+# 비율이 높으면 안정적이지만 가격이 오를 때 얻는 몫은 줄어든다.
+SELECT ?품목 ?약정K ?공급K (ROUND(1000 * ?약정K / ?공급K) / 10 AS ?장기계약비중) WHERE {
+  { SELECT ?s (SUM(?m) AS ?약정K) WHERE { ?c a mb:LongTermAgreement ; mb:forSku ?s ; mb:quarterlyMinK ?m } GROUP BY ?s }
+  ?p a mb:SupplyPlan ; mb:forSku ?s ; mb:inQuarter mb:Q_1Q27 ; mb:supplyK ?공급K . ?s rdfs:label ?품목 .
+} ORDER BY DESC(?장기계약비중) ?품목
+### Q19 | 계약과 가격 | 하한가 기준으로 확보된 분기 매출은 누가 가장 큰가?
+# 최소물량에 하한가를 곱한 보수적 금액이다. 단위는 백만 cr(가상 통화).
+SELECT ?거래처 (COUNT(?c) AS ?계약수) (ROUND(SUM(?m * ?f) / 1000) AS ?확보매출백만cr) WHERE {
+  ?c a mb:LongTermAgreement ; mb:buyer/rdfs:label ?거래처 ; mb:quarterlyMinK ?m ; mb:floorPrice ?f .
+} GROUP BY ?거래처 ORDER BY DESC(?확보매출백만cr)
+### Q20 | 영업 활동 | 다음 출장에서 다뤄야 할 안건은?
+# 출장 하나에 영업 기회와 미해결 이슈를 모은다. 실습 9에서 한 장짜리 브리프로 확장한다.
+SELECT ?출장 ?출발 ?종류 ?안건 ?기한 WHERE {
+  ?t a mb:Trip ; rdfs:label ?출장 ; mb:startDate ?출발 ; mb:visits ?a . FILTER(?출발 < "2027-02-01"^^xsd:date)
+  { ?t mb:relatedTo ?x . BIND("영업 기회" AS ?종류) } UNION { ?x a mb:Claim ; mb:fromAccount ?a ; mb:claimStatus ?cs . FILTER(?cs != "종결") BIND("고객 이슈" AS ?종류) }
+  ?x rdfs:label ?안건 ; mb:dueDate ?기한 .
+} ORDER BY ?출발 ?기한
+### Q21 | 영업 활동 | 심각한 이슈가 있는데 방문 전에 기한이 지나는 고객은?
+# 방문 일정과 답변 기한이 어긋난 곳을 찾는다. 먼저 전화하거나 일정을 당겨야 한다.
+SELECT ?거래처 ?이슈 ?답변기한 ?출장 ?출발 WHERE {
+  ?c a mb:Claim ; mb:severity "높음" ; mb:fromAccount ?a ; rdfs:label ?이슈 ; mb:dueDate ?답변기한 ; mb:claimStatus ?s . FILTER(?s != "종결")
+  ?t a mb:Trip ; mb:visits ?a ; rdfs:label ?출장 ; mb:startDate ?출발 . FILTER(?출발 > ?답변기한) ?a rdfs:label ?거래처 .
+} ORDER BY ?답변기한 ?출발
+### Q22 | 영업 활동 | 확률을 반영한 영업 기회는 이미 부족한 공급과 부딪치나?
+# 수주에 성공해도 물량이 없으면 의미가 없다. 목표 분기의 공급 대비 비율로 본다.
+SELECT ?기회 ?분기 ?확률 (ROUND(?e * ?확률 / 100) AS ?기대물량K) ?공급K (ROUND(1000 * ?e * ?확률 / 100 / ?공급K) / 10 AS ?공급대비) WHERE {
+  ?o a mb:Opportunity ; rdfs:label ?기회 ; mb:forSku ?s ; mb:targetQuarter ?q ; mb:expectedK ?e ; mb:winProbability ?확률 . ?q rdfs:label ?분기 .
+  ?p a mb:SupplyPlan ; mb:forSku ?s ; mb:inQuarter ?q ; mb:supplyK ?공급K .
+} ORDER BY DESC(?공급대비)
+### Q23 | 영업 활동 | 전시회마다 만날 거래처와 실제 업계 기업 수는?
+# 행사의 관련 세그먼트로 연결한다. 가상 거래처와 공개 기업 층을 함께 쓰는 예다.
+SELECT ?행사 ?시작 ?도시 (COUNT(DISTINCT COALESCE(?c, mb:none)) AS ?관련실제기업수) (GROUP_CONCAT(DISTINCT COALESCE(?al, "없음"); separator=", ") AS ?거래처) WHERE {
+  ?e a mb:Event ; rdfs:label ?행사 ; mb:startDate ?시작 ; mb:city ?도시 ; mb:relevantSegment ?g .
+  OPTIONAL { ?c a mb:Company ; mb:inSegment ?g } OPTIONAL { ?a a mb:Account ; mb:inSegment ?g ; rdfs:label ?al }
+} GROUP BY ?행사 ?시작 ?도시 ORDER BY ?시작
+### Q24 | 영업 활동 | 담당자별로 1월에 끝내야 할 일은?
+# 영업 기회와 고객 이슈의 다음 할 일을 한 줄로 모은다.
+SELECT ?담당 ?기한 ?할일 ?대상 WHERE {
+  { ?x a mb:Opportunity ; mb:managedBy/rdfs:label ?담당 } UNION { ?x a mb:Claim ; mb:ownerTeam ?담당 }
+  ?x mb:nextAction ?할일 ; mb:dueDate ?기한 ; rdfs:label ?대상 . FILTER(?기한 <= "2027-01-31"^^xsd:date && ?기한 >= "2026-12-28"^^xsd:date)
+} ORDER BY ?기한 ?대상
+### Q25 | 시장조사 | 점유율 숫자는 얼마이고 근거는 어디인가?
+# 숫자와 출처를 떼어 놓지 않는다. 보고서에 그대로 옮길 수 있는 형태다.
+SELECT ?기업 ?제품군 ?점유율 ?기간 ?출처 ?등급 WHERE {
+  ?m a mb:MarketFact ; mb:metric "점유율" ; mb:aboutCompany/rdfs:label ?기업 ; mb:aboutFamily/rdfs:label ?제품군 ; mb:valueLow ?점유율 ; mb:period ?기간 ; mb:source ?s .
+  ?s rdfs:label ?출처 ; mb:grade ?등급 .
+} ORDER BY ?제품군 ?기간 DESC(?점유율)
+### Q26 | 시장조사 | 같은 회사, 같은 지표인데 값이 다른 자료는?
+# 오류일 수도 있고 기간이나 조사기관 차이일 수도 있다. 발표 전에 설명을 준비할 항목이다.
+SELECT ?기업 ?지표 ?값1 ?기간1 ?출처1 ?값2 ?기간2 ?출처2 WHERE {
+  ?x mb:aboutCompany ?c ; mb:aboutFamily ?f ; mb:metric ?지표 ; mb:valueLow ?값1 ; mb:period ?기간1 ; mb:source/rdfs:label ?출처1 .
+  ?y mb:aboutCompany ?c ; mb:aboutFamily ?f ; mb:metric ?지표 ; mb:valueLow ?값2 ; mb:period ?기간2 ; mb:source/rdfs:label ?출처2 .
+  ?c rdfs:label ?기업 . FILTER(STR(?x) < STR(?y) && ?값1 != ?값2)
+}
+### Q27 | 시장조사 | 인용하기 전에 다시 확인해야 할 사실은?
+# C등급은 2차 자료, D등급은 일반 지식이다. 임원 보고에는 A와 B만 쓰는 규칙을 둘 수 있다.
+SELECT ?사실 ?출처 ?등급 WHERE {
+  ?m a mb:MarketFact ; rdfs:label ?사실 ; mb:source ?s . ?s rdfs:label ?출처 ; mb:grade ?등급 . FILTER(?등급 IN ("C", "D"))
+} ORDER BY ?등급 ?사실
+### Q28 | 시장조사 | 여러 얼굴을 가진 실제 고객사는?
+# 한 회사가 클라우드이면서 칩 개발사이고 단말 제조사일 수 있다. 담당 조직을 나눌 때 문제가 된다.
+SELECT ?기업 (COUNT(?g) AS ?세그먼트수) (GROUP_CONCAT(?l; separator=", ") AS ?세그먼트) WHERE {
+  ?c a mb:Company ; rdfs:label ?기업 ; mb:inSegment ?g . ?g rdfs:label ?l .
+} GROUP BY ?기업 HAVING(COUNT(?g) >= 3) ORDER BY DESC(?세그먼트수) ?기업
+### Q29 | 규제 | HBM을 제안하기 전에 수출통제 심사가 필요한 거래처는?
+# 규칙이 요구하는 국가와 제품군을 거래처의 국가와 필요 제품군에 맞춘다. 최종 판정은 전문 담당자가 한다.
+SELECT ?거래처 ?국가 ?제한제품군 ?규제 ?효과 WHERE {
+  ?r a mb:Regulation ; rdfs:label ?규제 ; mb:restrictsCountry ?국가 ; mb:restrictsFamily ?f ; mb:ruleEffect ?효과 . ?f rdfs:label ?제한제품군 .
+  ?a a mb:Account ; rdfs:label ?거래처 ; mb:country ?국가 ; mb:inSegment/mb:demandsFamily ?f .
+}
+### Q30 | 업무와 AX | 어떤 AX 과제부터 시작할까?
+# 효과와 준비도를 곱한 값으로 줄을 세우고 위험과 사람의 확인 지점을 함께 본다. 점수는 예시 값이다.
+SELECT ?과제 ?지원업무 ?AI방식 (?v * ?r AS ?우선점수) ?위험 ?확인지점 WHERE {
+  ?x a mb:AXCase ; rdfs:label ?과제 ; mb:supportsProcess/rdfs:label ?지원업무 ; mb:axPattern ?AI방식 ; mb:valueScore ?v ; mb:readinessScore ?r ; mb:riskLevel ?위험 ; mb:humanGate ?확인지점 .
+} ORDER BY DESC(?우선점수) ?과제
+### Q31 | 업무와 AX | 여러 업무가 함께 쓰는 정보는 무엇인가?
+# 많은 업무가 읽는 개념부터 정의를 합의하고 데이터를 정비한다. 온톨로지 구축 순서를 정하는 근거다.
+SELECT ?정보 (COUNT(DISTINCT ?w) AS ?읽는업무수) (GROUP_CONCAT(DISTINCT ?l; separator=", ") AS ?업무) WHERE {
+  ?w a mb:WorkProcess ; mb:readsClass ?c ; rdfs:label ?l . ?c rdfs:label ?정보 .
+} GROUP BY ?정보 HAVING(COUNT(DISTINCT ?w) >= 3) ORDER BY DESC(?읽는업무수) ?정보
+### Q32 | 업무와 AX | 1월 출장에서 자재 부족 때문에 납기 질문을 받을 고객은?
+# 구매, 생산, 계약, 출장 네 부서의 데이터를 한 번에 건넌다. 부족일수가 큰 자재부터 설명을 준비한다.
+SELECT ?출발 ?거래처 ?부족자재 (?d - ?h AS ?부족일수) (GROUP_CONCAT(DISTINCT ?sl; separator=", ") AS ?영향품목) WHERE {
+  ?k a mb:MaterialStock ; mb:onHandDays ?h ; mb:safetyDays ?d ; mb:ofMaterial ?m . FILTER(?h < ?d) ?m rdfs:label ?부족자재 .
+  ?s a mb:SKU ; rdfs:label ?sl ; (mb:madeOn|(mb:ofFamily/mb:subFamilyOf*))/mb:requiresProcess/mb:usesMaterial ?m .
+  ?c mb:forSku ?s ; mb:buyer ?a . ?a rdfs:label ?거래처 .
+  ?t a mb:Trip ; mb:visits ?a ; mb:startDate ?출발 . FILTER(?출발 < "2027-02-01"^^xsd:date)
+} GROUP BY ?출발 ?거래처 ?부족자재 ?d ?h ORDER BY ?출발 DESC(?부족일수)
