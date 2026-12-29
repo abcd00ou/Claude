@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>온톨로지 2주 강의안</title>
-<meta name="claude:search" content="메모리 반도체 회사의 영업과 마케팅 업무를 예제로 온톨로지를 배우는 한국어 2주 강의안. 14일의 목표, 목차, 강의안, 예상 결과, 과제, 참고 자료와 실습 10개를 싣는다. 자재, 생산, 공급, 재고, 수요, 가격, 계약, 출장, 시장조사, AX를 잇는 업무 질문 32개의 결과와 실제 기업, 팹, 제품, 시장 사실을 찾아보는 표, 단계별 지식그래프 그림, 일차별 완료 체크, 진로 청사진이 있다.">
+<meta name="claude:search" content="메모리 반도체 회사의 영업과 마케팅 업무를 예제로 온톨로지를 배우는 한국어 2주 강의안. 14일의 목표, 목차, 강의안, 예상 결과, 과제, 참고 자료와 실습 10개를 싣는다. 자재, 생산, 공급, 재고, 수요, 가격, 계약, 출장, 시장조사, AX를 잇는 업무 질문 32개의 결과와 실제 기업, 팹, 제품, 시장 사실을 찾아보는 표, 단계별 지식그래프 그림, 일차별 완료 체크, 진로 청사진이 있다. 읽다가 문장을 골라 질문을 적으면 저장되고, 답을 그 자리에서 받아 본다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5b5a63,#a5a5b8);--acc:light-dark(#1d2bd8,#98a2ff);--fill:#1d2bd8;--soft:light-dark(#eeeff4,#191b2b);--line:light-dark(#d5d6de,#34364c)}
@@ -23,7 +23,7 @@ button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px s
 .demo button[aria-pressed=true]{background:#fff;color:#1d2bd8}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.demo :focus-visible{outline-color:#fff}
 .nav{border-block:1px solid var(--line);background:var(--bg);z-index:5}
-.nav div{display:flex;gap:4px;overflow-x:auto}.nav a{flex:none;padding:10px 11px;color:var(--ink);text-decoration:none;font-size:15px}
+.nav div{display:flex;gap:4px;overflow-x:auto}.nav a{flex:none;padding:10px 8px;color:var(--ink);text-decoration:none;font-size:15px}
 .nav a:hover{color:var(--acc)}.nav a.done{color:var(--acc);font-weight:600}
 @media(min-width:900px){.nav{position:sticky;top:0}}
 .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;padding-block:52px}
@@ -61,6 +61,13 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 
 .bp{background:var(--soft);padding-block:60px;margin-top:20px}.bp h2{margin-bottom:20px}.bp h3{font-size:20px;margin:36px 0 10px}
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:32px 0}.road div{background:var(--bg);padding:20px}.road div:first-child{background:var(--fill);color:#fff}
 .road b{font:600 22px/1.3 "Noto Serif KR",serif;display:block;margin-bottom:10px}.road p{margin:0 0 12px;font-size:15.5px;line-height:1.65}.road p:last-child{margin:0}
+.my{padding-block:60px}.my>p{max-width:46em}.my .find{margin-bottom:20px}.my .find button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q{border-top:1px solid var(--line);padding-block:20px;max-width:56em}.q>small{font-size:14.5px;color:var(--mut)}.q blockquote,#ask blockquote{margin:8px 0;padding:8px 12px;font-size:15px;line-height:1.55}
+.q h3{font-size:18px;margin:8px 0;line-height:1.5;white-space:pre-wrap}.q .a{white-space:pre-wrap;background:var(--soft);padding:16px 20px;margin:10px 0}.q .find{margin:10px 0 0}
+#askb{position:fixed;inset:auto max(16px,3vw) 16px auto;z-index:8;background:var(--fill);color:#fff;border-color:#fff}
+#ask{position:fixed;inset:auto max(16px,3vw) 16px auto;z-index:9;width:min(420px,calc(100vw - 32px));max-height:80vh;overflow-y:auto;background:var(--bg);border:2px solid var(--fill);padding:16px;margin:0}
+#ask p{margin:0 0 8px;font-size:15px}#ask textarea{display:block;width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);resize:vertical}
+#ask blockquote{max-height:110px;overflow-y:auto}[hidden]{display:none!important}.qn{font-size:15px;margin-inline-start:12px}
 .src{padding-block:44px;font-size:15.5px}.src h2{font-size:24px;margin-bottom:10px}.src li,.src p{max-width:50em}
 @media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}.ql{max-height:290px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.plan,.part,.road{grid-template-columns:minmax(0,1fr)}.plan b{margin-top:16px}.day{padding-block:44px}
@@ -93,6 +100,9 @@ python ask.py                    # 업무 질문 32개를 모두 실행
 python ask.py Q05                # 질문 하나의 결과 보기</code></pre></div></div></section>
 <div class="w">{{DAYS}}</div>
 <section class="bp" id="blueprint"><div class="w"><h2>마스터한 뒤의 청사진</h2>{{BLUEPRINT}}</div></section>
+<section class="w my" id="questions"><h2>내 질문</h2>
+<p>읽다가 막히면 문장을 끌어 고르고 오른쪽 아래 <b>질문 적기</b>를 누르세요. 어느 일차의 어느 문장인지 함께 저장됩니다. 모이면 Claude 대화창에 <b>"질문 답해줘"</b>라고 보내세요. 답이 각 질문 아래에 붙습니다. 이해했으면 <b>이해함</b>으로 넘기고, 아니면 <b>더 묻기</b>를 누르세요.</p>
+<div class="find" id="qf"></div><p id="qs-note" role="status"></p><div id="qlist"></div></section>
 <section class="w src"><h2>자료를 어떻게 확인했나</h2><ul>
 <li>참고 링크는 2026년 12월 29일 웹 검색으로 찾았습니다. 작성 환경에서 외부 페이지가 차단되어 <b>영상을 재생하거나 원문 전체를 읽지는 못했습니다.</b> 설명은 검색 결과의 제목과 소개, 일반 지식에 근거합니다.</li>
 <li>기업, 팹, 제품, 시장 수치도 같은 방식으로 모았습니다. 자료마다 값이 다른 항목이 있고, C와 D 등급은 인용하기 전에 원문 확인이 필요합니다. 팹 용량은 대부분 회사 발표가 아니라 추정치입니다.</li>
@@ -100,6 +110,8 @@ python ask.py Q05                # 질문 하나의 결과 보기</code></pre></
 <li>논문 수치는 검색 결과에 나온 초록과 요약에서 옮겼습니다. 강의에 인용하기 전에 원문에서 한 번 확인하세요.</li>
 <li>제품 기능과 W3C 표준의 상태는 계속 바뀝니다.</li></ul></section>
 </main>
+<button id="askb">질문 적기</button>
+<form id="ask" hidden aria-label="질문 적기"><p><b id="ask-at"></b></p><blockquote id="ask-quote" hidden></blockquote><label for="ask-text" hidden>질문</label><textarea id="ask-text" aria-label="질문" placeholder="무엇이 궁금한가요?"></textarea><div class="find"><button id="ask-save">저장</button><button type="button" id="ask-close">닫기</button><button type="button" id="ask-unquote" hidden>인용 빼기</button></div><p id="ask-msg" role="status"></p></form>
 <script type="application/json" id="D">{{DATA}}</script>
 <script>{
 const $=i=>document.getElementById(i);
@@ -135,5 +147,44 @@ $('ds').onchange=$('kw').oninput=()=>{cap=20;showD()};showD();
 const K='onto-2w-done';let done=[];try{done=JSON.parse(localStorage.getItem(K))||[]}catch{}
 const mark=()=>document.querySelectorAll('.plan input').forEach(c=>{const a=document.querySelector(`.nav a[href="#${c.id.slice(2)}"]`);a.classList.toggle('done',c.checked)});
 document.querySelectorAll('.plan input').forEach(c=>{c.checked=done.includes(c.id);c.onchange=()=>{try{localStorage.setItem(K,JSON.stringify([...document.querySelectorAll('.plan input:checked')].map(x=>x.id)))}catch{}mark()}});mark();
+// 내 질문: db의 questions 컬렉션에 한 건씩 저장한다. db를 못 쓰면 이 브라우저에만 저장하고, 나중에 되면 옮긴다.
+const LK='onto-2w-q',DK='onto-2w-draft',rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let db=null,remote=[],ctx=null,edit=null,flt='all',sel=null;
+const ST={open:'답변 대기',answered:'답변 도착',done:'이해함'},F=[['all','전체'],['open',ST.open],['answered',ST.answered],['done',ST.done]];
+const all=()=>[...remote,...rd(LK,[]).filter(x=>!remote.some(y=>y.id===x.id))].sort((a,b)=>b.createdAt-a.createdAt);
+const place=n=>{n=n&&(n.nodeType===1?n:n.parentElement);const d=n&&n.closest('.day,.case,.plan,.prep,.bp,.hero,.src');if(!d)return{at:'강의안 전체',anchor:''};
+const h=d.querySelector('h1,h2').textContent,p=n.closest('.part'),day=d.querySelector('header span');
+return{at:[day?day.textContent+' '+h:h,p&&p.querySelector('h3').textContent,!p&&n.closest('.ex')&&$('res').querySelector('.cap').textContent].filter(Boolean).join(' > '),anchor:d.id||''}};
+const link=s=>esc(s).replace(/https:\/\/[^\s<>()&]+/g,u=>`<a href="${u}">${u}</a>`);
+const drawQ=()=>{const a=all(),n=s=>s==='all'?a.length:a.filter(x=>x.status===s).length,v=a.filter(x=>flt==='all'||x.status===flt);
+$('qf').innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${flt===k}">${l} ${n(k)}</button>`).join('')+(n('open')?'<button data-f="copy">대기 질문 복사</button>':'');
+$('qlist').innerHTML=v.map(x=>`<div class="q" data-id="${esc(x.id)}"><small>${ST[x.status]||''} · ${x.anchor?`<a href="#${esc(x.anchor)}">${esc(x.at)}</a>`:esc(x.at)} · ${esc(new Date(x.createdAt).toLocaleDateString('ko-KR'))}</small>${x.quote?`<blockquote>${esc(x.quote)}</blockquote>`:''}<h3>${esc(x.text)}</h3>${x.answer?`<div class="a">${link(x.answer)}</div>`:''}<div class="find">${x.answer?`<button data-a="done">${x.status==='done'?'다시 볼래요':'이해함'}</button><button data-a="more">더 묻기</button>`:'<button data-a="edit">고치기</button>'}<button data-a="del">삭제</button></div></div>`).join('')||`<p>${a.length?'여기에 해당하는 질문이 없습니다.':'아직 적은 질문이 없습니다.'}</p>`;
+document.querySelectorAll('.qn').forEach(e=>e.remove());for(const d of document.querySelectorAll('.day')){const k=a.filter(x=>x.anchor===d.id);if(k.length)d.querySelector('header span').insertAdjacentHTML('afterend',`<a class="qn" href="#questions">내 질문 ${k.length}개, 답변 ${k.filter(x=>x.answer).length}개</a>`)}
+const l=document.querySelector('.nav a[href="#questions"]');l.textContent='내 질문'+(a.length?' '+a.length:'')};
+const put=async x=>{if(db){await db.doc('questions/'+x.id).set(x);return true}if(!wr(LK,[x,...rd(LK,[]).filter(y=>y.id!==x.id)]))throw 0;drawQ();return false};
+const drop=async id=>{if(remote.some(x=>x.id===id))await db.doc('questions/'+id).delete();wr(LK,rd(LK,[]).filter(y=>y.id!==id));drawQ()};
+const keep=()=>wr(DK,ctx&&!$('ask').hidden?{ctx,edit,text:$('ask-text').value}:null);
+const openAsk=(c,text='',id=null)=>{ctx=c;edit=id;$('ask-at').textContent=c.at;$('ask-quote').textContent=c.quote||'';$('ask-quote').hidden=$('ask-unquote').hidden=!c.quote;$('ask-text').value=text;$('ask-msg').textContent='';$('ask').hidden=false;$('askb').hidden=true;keep()};
+const shut=()=>{$('ask').hidden=true;$('askb').hidden=false;ctx=edit=null;keep()};
+document.addEventListener('selectionchange',()=>{const s=getSelection(),q=s.toString().trim();if(q&&s.anchorNode&&!$('ask').contains(s.anchorNode)&&document.querySelector('main').contains(s.anchorNode))sel={q,n:s.anchorNode,t:Date.now()};else if(sel&&!q)sel.gone=Date.now();$('askb').textContent=q?'고른 문장에 질문 적기':'질문 적기'});
+$('askb').onpointerdown=e=>e.preventDefault();
+$('askb').onclick=()=>{const live=sel&&(!sel.gone||Date.now()-sel.gone<800),c=live?place(sel.n):place(document.elementFromPoint(innerWidth/2,innerHeight/2));if(live)c.quote=sel.q.slice(0,600);sel=null;openAsk(c);$('ask-text').focus()};
+$('ask-text').oninput=keep;$('ask-close').onclick=shut;$('ask-unquote').onclick=()=>{ctx={...ctx,quote:''};$('ask-quote').hidden=$('ask-unquote').hidden=true;keep()};
+$('ask').onsubmit=async e=>{e.preventDefault();const text=$('ask-text').value.trim();if(!text){$('ask-msg').textContent='질문을 적어 주세요.';return}
+const old=edit&&all().find(x=>x.id===edit);$('ask-save').disabled=true;$('ask-msg').textContent='저장하는 중입니다.';
+try{await ready;const ok=await put(old?{...old,quote:ctx.quote||'',text}:{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:ctx.at,anchor:ctx.anchor,quote:ctx.quote||'',parent:ctx.parent||'',text,status:'open',answer:'',createdAt:Date.now()});shut();$('askb').textContent=ok?'저장했습니다':'이 브라우저에 저장했습니다';setTimeout(()=>$('askb').textContent='질문 적기',1800)}
+catch{$('ask-msg').textContent='저장하지 못했습니다. 적은 내용은 그대로 있으니 다시 눌러 주세요.'}$('ask-save').disabled=false};
+$('qf').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f!=='copy'){flt=b.dataset.f;drawQ();return}
+const s='온톨로지 2주 강의안을 읽다가 생긴 질문입니다. 하나씩 답해 주세요.\n\n'+all().filter(x=>x.status==='open').reverse().map((x,i)=>`${i+1}. [${x.at}] ${x.text}${x.quote?`\n   인용: "${x.quote}"`:''}`).join('\n\n');try{await navigator.clipboard.writeText(s);b.textContent='복사됨'}catch{b.textContent='복사하지 못했습니다'}};
+$('qlist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=all().find(y=>y.id===b.closest('.q').dataset.id),a=b.dataset.a;if(!x)return;
+if(a==='edit')return openAsk(x,x.text,x.id),$('ask-text').focus();
+if(a==='more')return openAsk({at:x.at,anchor:x.anchor,parent:x.id,quote:'앞 질문: '+x.text.slice(0,300)}),$('ask-text').focus();
+if(a==='del'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 삭제할까요?';return}
+b.disabled=true;try{a==='del'?await drop(x.id):await put({...x,status:x.status==='done'?'answered':'done'})}catch{b.disabled=false;$('qs-note').textContent='반영하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}};
+const ready=Promise.race([Promise.resolve(window.claude?.use?.('db')).catch(()=>null),new Promise(f=>setTimeout(()=>f(null),10000))]).then(d=>{db=d||null;
+if(!db){$('qs-note').textContent='지금은 이 브라우저에만 저장됩니다. "대기 질문 복사"로 옮겨 물어보세요.';return}
+db.collection('questions').onSnapshot(s=>{remote=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata?.fromCache)$('qs-note').textContent='';drawQ()},()=>{db=null;$('qs-note').textContent='저장된 질문을 불러오지 못했습니다. 새 질문은 이 브라우저에만 저장됩니다.'});
+(async()=>{for(const x of rd(LK,[]))try{await db.doc('questions/'+x.id).set(x);wr(LK,rd(LK,[]).filter(y=>y.id!==x.id))}catch{break}})()});
+drawQ();{const d=rd(DK,null);if(d&&d.ctx&&d.text)openAsk(d.ctx,d.text,d.edit)}
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.parentNode.querySelector('pre').textContent);b.textContent='복사됨'}catch{b.textContent='직접 선택해 복사하세요'}setTimeout(()=>b.textContent='복사',1600)});
 }</script></body></html>

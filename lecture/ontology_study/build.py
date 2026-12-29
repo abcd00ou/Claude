@@ -101,7 +101,7 @@ for i, d in enumerate(re.split(r"^## ", text, flags=re.M)[1:], 1):
     days.append(f'<article class="day" id="day-{i}"><header><span>{i}일차</span><h2>{title}</h2></header>{parts}</article>')
     nav.append(f'<a href="#day-{i}">{i}일차</a>')
     plan[(i - 1) // 7] += f'<label><input type="checkbox" id="c-day-{i}" aria-label="{i}일차 완료"><a href="#day-{i}">{i}일차. {title}</a></label>'
-nav = ['<a href="#case">예제</a>', '<a href="#plan">일정</a>'] + nav + ['<a href="#blueprint">청사진</a>']
+nav = ['<a href="#case">예제</a>', '<a href="#plan">일정</a>', '<a href="#questions">내 질문</a>'] + nav + ['<a href="#blueprint">청사진</a>']
 out = (R / "template.html").read_text()
 for k, v in {"NAV": "".join(nav), "PLAN": "".join(p + "</div>" for p in plan), "DAYS": "".join(days),
              "BLUEPRINT": md((R / "content/blueprint.md").read_text()),
