@@ -43,7 +43,7 @@ def code(f):
 def bars():
     s = "<p><b>정답 재현율과 문항당 근거 수</b></p>"
     for n, a, k in re.findall(r"([가-힣]+): 정답 재현율 (\d+)% \| 평균 근거 (\d+)개", OUT["lab07_compare.py"]):
-        s += f'<div class="bar"><b>{n}</b><div><i style="width:{a}%">{a}%</i></div><span>근거 {k}개</span></div>'
+        s += f'<div class="bar"><b>{n}</b><div><i style="width:{a}%"></i></div><span>{a}%, 근거 {k}개</span></div>'
     return s
 
 def table(qid):
