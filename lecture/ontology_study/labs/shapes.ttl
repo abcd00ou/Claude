@@ -1,0 +1,12 @@
+@prefix ex:  <http://example.org/scm#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:MaterialShape a sh:NodeShape ;
+  sh:targetClass ex:Material ;
+  sh:property [ sh:path ex:leadTimeDays ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+    sh:minInclusive 1 ; sh:maxInclusive 365 ;
+    sh:message "소재에는 1~365일 사이의 납기가 정확히 하나 있어야 합니다" ] ;
+  sh:property [ sh:path [ sh:inversePath ex:supplies ] ; sh:minCount 1 ;
+    sh:message "소재에는 공급사가 최소 한 곳 있어야 합니다" ] .
