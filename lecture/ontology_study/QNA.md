@@ -5,7 +5,7 @@
 
 - 강의안: https://claude.ai/artifact/4voTorcszxacVAHCK23t6n
 - 학습 앱: https://claude.ai/artifact/9ZQUgGbPSJsrMWWbLRF9cS
-- 웹게임: https://claude.ai/artifact/63t5xVMiWnMCtUQHBkhNZm (`card`는 `game_template.html`의 판 id)
+- 그림 해설: https://claude.ai/artifact/63t5xVMiWnMCtUQHBkhNZm (`card`는 `content/book.js`의 장 id, 연습에서 적은 질문은 `book_template.html`의 연습 id)
 
 | 필드 | 뜻 |
 |---|---|

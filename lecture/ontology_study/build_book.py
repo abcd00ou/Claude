@@ -1,4 +1,4 @@
-"""실습 데이터를 담아 웹게임 game.html을 만든다."""
+"""실습 데이터를 담아 그림 해설 book.html을 만든다."""
 import csv, json, re, sys
 from pathlib import Path
 R = Path(__file__).parent
@@ -16,6 +16,6 @@ for layer, files in FILES.items():
             ents[row["id"]] = [c, row["label"], v, 1 if layer == "public" else 0]
 docs = (R / "labs/data/docs.txt").read_text().strip().splitlines()
 data = json.dumps(dict(p=props, c=cls, e=ents, d=docs), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-html = (R / "game_template.html").read_text().replace("{{data}}", data)
-(R / "game.html").write_text(html)
+html = (R / "book_template.html").read_text().replace("{{book}}", (R / "content/book.js").read_text()).replace("{{data}}", data)
+(R / "book.html").write_text(html)
 print("개체", len(ents), "메모", len(docs), "바이트", len(html.encode()))
