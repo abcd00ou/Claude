@@ -1,10 +1,11 @@
 # 질문 처리 절차
 
 강의안 페이지의 "내 질문"은 아티팩트 저장소의 `questions` 컬렉션에 한 건씩 저장된다.
-질문이 쌓이는 곳은 두 군데이고, 요청을 받으면 **둘 다** 읽는다.
+질문이 쌓이는 곳은 세 군데이고, 요청을 받으면 **모두** 읽는다.
 
 - 강의안: https://claude.ai/artifact/4voTorcszxacVAHCK23t6n
 - 학습 앱: https://claude.ai/artifact/9ZQUgGbPSJsrMWWbLRF9cS
+- 웹게임: https://claude.ai/artifact/63t5xVMiWnMCtUQHBkhNZm (`card`는 `game_template.html`의 판 id)
 
 | 필드 | 뜻 |
 |---|---|

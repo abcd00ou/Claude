@@ -8,6 +8,7 @@
 - `labs/questions.rq`: 업무 질문 32개. `python ask.py`로 실행, `python verify.py`로 검산
 - `labs/lab01`~`lab10`: 실습. `pip install -r labs/requirements.txt` 후 실행
 - `app_template.html`, `content/app_lessons.py`, `build_app.py`: 폰 학습 앱 `app.html`의 화면, 카드 128장, 빌드
+- `game_template.html`, `build_game.py`: 실습 데이터를 담은 웹게임 `game.html`의 화면과 빌드(판 9개)
 - `QNA.md`: 페이지에 적은 질문을 읽고 답하는 절차
 - `build.py`: 실습을 실제로 실행해 결과를 넣고 `index.html`을 만든다 (`pip install markdown` 필요)
 
